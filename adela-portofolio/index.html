@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adela Balliu | Portfolio</title>
+    <meta
+      name="description"
+      content="Adela Balliu - Junior Web Developer / Junior Software Engineer Portfolio"
+    />
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="nav">
+    <div class="container nav-inner">
+  <a class="brand" href="#top">AB<span class="dot"></span></a>
+
+  <nav class="menu" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact" class="pill">Contact</a>
+  </nav>
+
+  <div style="display:flex; align-items:center; gap:10px;">
+    
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark/light">
+      <span class="theme-dot"></span>
+      <span id="themeLabel">Dark</span>
+    </button>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+</div>
+
+
+      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-left">
+            <p class="kicker">
+              Junior Web Developer • Junior Software Engineer
+            </p>
+            <h1 class="title">
+              Hi, I’m <span class="accent">Adela Balliu</span>. I build clean,
+              responsive web experiences.
+            </h1>
+            <p class="subtitle">
+              ICT graduate with foundational skills in HTML, CSS, JavaScript,
+              Java and MySQL. Motivated to grow through real projects and
+              teamwork.
+            </p>
+
+            <div class="cta">
+              <a class="btn primary" href="#projects">View Projects</a>
+              <a
+                class="btn ghost"
+                href="https://github.com/adela-b"
+                target="_blank"
+                rel="noreferrer"
+                >GitHub</a
+              >
+              <a class="btn ghost" href="mailto:adelaballiu1@gmail.com"
+                >Email</a
+              >
+            </div>
+
+            <div class="meta">
+              <span>📍 Tirana, Albania</span>
+              <span>🗣️ English B2</span>
+              <span>🛠️ Open to Training</span>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="card glow">
+              <div class="card-header">
+                <p class="card-title">Quick Summary</p>
+                <p class="card-badge">Available</p>
+              </div>
+              <ul class="list">
+                <li>Responsive UI (HTML/CSS)</li>
+                <li>JavaScript interactivity (DOM, forms, events)</li>
+                <li>Java fundamentals + basic OOP</li>
+                <li>MySQL basics</li>
+              </ul>
+              <div class="card-footer">
+                <a class="mini" href="#contact">Let’s work together →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-head">
+            <h2>About</h2>
+            <p>Short and professional — focused on value.</p>
+          </div>
+
+          <div class="two-col">
+            <div class="panel">
+              <p>
+                I’m an Information & Communication Technology graduate currently
+                working in a software company environment, collaborating with
+                technical teams and learning how real products are built and
+                delivered.
+              </p>
+              <p>
+                I enjoy turning designs into responsive interfaces and building
+                small applications that solve real problems. I’m eager to learn,
+                improve code quality, and contribute to team projects.
+              </p>
+            </div>
+
+            <div class="panel">
+              <div class="facts">
+                <div class="fact">
+                  <p class="fact-k">Focus</p>
+                  <p class="fact-v">Frontend + Java basics</p>
+                </div>
+                <div class="fact">
+                  <p class="fact-k">Tools</p>
+                  <p class="fact-v">VS Code • GitHub • NetBeans • Figma</p>
+                </div>
+                <div class="fact">
+                  <p class="fact-k">Goal</p>
+                  <p class="fact-v">Grow through real projects & mentorship</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-head">
+            <h2>Skills</h2>
+            <p>What I use to build and learn.</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="tile">
+              <h3>Frontend</h3>
+              <div class="chips">
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span
+                ><span>Responsive UI</span>
+              </div>
+            </div>
+
+            <div class="tile">
+              <h3>Backend</h3>
+              <div class="chips">
+                <span>Java</span><span>Basic OOP</span><span>MySQL</span>
+              </div>
+            </div>
+
+            <div class="tile">
+              <h3>Tools</h3>
+              <div class="chips">
+                <span>GitHub</span><span>VS Code</span><span>NetBeans</span
+                ><span>Figma</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="projects">
+            <!-- ASA EDUCATION -->
+            <article class="project">
+              <div class="project-top">
+                <h3>ASA Education Website</h3>
+                <div class="tags">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>Responsive</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Fully developed educational website presenting academic programs
+                and institutional information. Focused on responsive layout,
+                clean UI structure, and user-friendly navigation.
+              </p>
+              <div class="project-actions">
+                <a
+                  class="btn small"
+                  href="https://asaeducation.gt.tc/index.php?i=2"
+                  target="_blank"
+                >
+                  Live Demo
+                </a>
+                <a
+                  class="btn small ghost"
+                  href="https://asaeducation.gt.tc/index.php?i=2"
+                  target="_blank"
+                >
+                  Visit Website
+                </a>
+              </div>
+            </article>
+
+            <!-- EVENTS -->
+            <article class="project">
+              <div class="project-top">
+                <h3>Events Website</h3>
+                <div class="tags">
+                  <span>HTML</span>
+                  <span>CSS</span>
+                  <span>JavaScript</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Responsive event management interface developed as a school
+                project. Demonstrates structured layouts, visual organization,
+                and clean frontend implementation.
+              </p>
+              <div class="project-actions">
+                <a
+                  class="btn small"
+                  href="https://adela-b.github.io/Events/"
+                  target="_blank"
+                >
+                  Live Demo
+                </a>
+                <a
+                  class="btn small ghost"
+                  href="https://github.com/adela-b/Events"
+                  target="_blank"
+                >
+                  GitHub
+                </a>
+              </div>
+            </article>
+
+            <!-- BATTLE QUEST -->
+            <article class="project">
+              <div class="project-top">
+                <h3>Battle Quest (Java Game)</h3>
+                <div class="tags">
+                  <span>Java</span>
+                  <span>OOP</span>
+                </div>
+              </div>
+              <p class="project-desc">
+                Console-based Java game developed during a programming course.
+                Applies object-oriented programming concepts including classes,
+                methods, and control structures.
+              </p>
+              <div class="project-actions">
+                <a
+                  class="btn small ghost"
+                  href="https://github.com/adela-b/Game-java-project/releases/tag/v1.0"
+                  target="_blank"
+                >
+                  GitHub Release
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-head">
+            <h2>Contact</h2>
+            <p>Simple, clear, and recruiter-friendly.</p>
+          </div>
+
+          <div class="contact-card">
+            <div>
+              <p class="contact-title">Let’s connect</p>
+              <p class="contact-desc">
+                If you’d like to discuss a training opportunity or a junior
+                role, feel free to reach out.
+              </p>
+            </div>
+
+            <div class="contact-actions">
+              <a class="btn" href="mailto:adelaballiu1@gmail.com"
+                >adelaballiu1@gmail.com</a
+              >
+              <a
+                class="btn ghost"
+                href="https://www.linkedin.com/in/adela-balliu-5643792b9/"
+                target="_blank"
+                rel="noreferrer"
+                >LinkedIn</a
+              >
+              <a
+                class="btn ghost"
+                href="https://github.com/adela-b"
+                target="_blank"
+                rel="noreferrer"
+                >GitHub</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Adela Balliu</p>
+        <p class="muted">Built with HTML • CSS • JS</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
