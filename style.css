@@ -513,6 +513,9 @@ a {
 
 .project {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   padding: 20px;
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--glass) 92%, transparent);
@@ -589,6 +592,7 @@ a {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+  margin-top: auto;
 }
 
 /* =========================
