@@ -366,3 +366,78 @@ html:has(body[data-theme="light"]) {scrollbar-color:#9a7bbb #eee5f4;}
 
 /* Keep the first frame of hero text for the moment the opening clears. */
 body:has(.opening-sequence) .hero .hero-left > * {animation-play-state:paused;}
+
+/* Motion polish — confined to existing content, never section boundaries. */
+.hero .title .accent {
+  background:linear-gradient(110deg,#fff 28%,#dbc3ff 46%,#c7e8ff 52%,#fff 70%);
+  background-size:250% 100%;
+  background-position:100% 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:name-light 8s ease-in-out infinite;
+}
+@keyframes name-light {
+  0%,22% {background-position:100% 50%;}
+  70%,100% {background-position:0% 50%;}
+}
+.hero .sky-layer > path:last-child {
+  animation:sky-drift 13s ease-in-out infinite alternate;
+}
+@keyframes sky-drift {
+  from{transform:translateX(-15px) translateY(0);}
+  to{transform:translateX(25px) translateY(-13px);}
+}
+body:has(.opening-sequence) .hero .title .accent {animation-play-state:paused;}
+
+/* Small staggered animations on actual content, once when it enters view. */
+.detail-motion .detail-enter {animation:detail-rise .65s cubic-bezier(.2,.75,.2,1) var(--detail-delay,0ms) both;}
+@keyframes detail-rise {
+  from{opacity:0;transform:translateY(15px);}
+  to{opacity:1;transform:none;}
+}
+.journey-list {position:relative;}
+.journey-list::before {
+  content:"";position:absolute;left:-1px;top:0;bottom:0;width:1px;
+  background:linear-gradient(var(--accent),transparent);
+  transform:scaleY(0);transform-origin:top;pointer-events:none;
+}
+.journey-panel.detail-enter .journey-list::before {animation:journey-draw 1.4s ease-out both;}
+@keyframes journey-draw {to{transform:scaleY(1);}}
+.journey-item.detail-enter .journey-dot {animation:journey-pulse 1.2s ease-out var(--detail-delay,0ms) 1;}
+@keyframes journey-pulse {0%,100%{scale:1;}45%{scale:1.65;}}
+.skill-tile.motion-active .skill-orbit svg {animation:skill-icon-float 3s ease-in-out infinite;}
+@keyframes skill-icon-float {0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.skill-tile:not(.motion-active) .skill-orbit i {animation-play-state:paused;}
+
+/* A tiny satellite circles each project cover when visible. */
+.project-visual .cover-satellite {
+  position:absolute;inset:14% 17%;border-radius:50%;pointer-events:none;z-index:0;
+  transform:rotate(-25deg);animation:satellite-spin 12s linear infinite;
+  animation-play-state:paused;
+}
+.project-visual .cover-satellite::before {
+  content:"";position:absolute;top:50%;left:0;width:5px;height:5px;border-radius:50%;
+  background:#e9dcff;box-shadow:0 0 8px #e9dcff;opacity:.8;
+}
+.project.motion-active .cover-satellite {animation-play-state:running;}
+.project-visual .cover-satellite:nth-of-type(2) {inset:22% 9%;animation-duration:17s;animation-direction:reverse;}
+@keyframes satellite-spin {from{transform:rotate(-25deg);}to{transform:rotate(335deg);}}
+.project-visual > span,.project-visual > small {z-index:1;}
+@media (hover:hover) and (pointer:fine) {
+ .project.motion-active:hover .project-visual {perspective:800px;}
+ .project:hover .project-visual > span {transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translate3d(var(--cover-x,0px),var(--cover-y,0px),12px) scale(1.08);}
+ .project-visual > span {transition:transform .25s ease-out;}
+ .project:hover .project-visual::before {transform:rotate(-37deg) scale(1.2) translate(var(--cover-x,0px),var(--cover-y,0px));}
+ .project:hover .project-visual::after {transform:rotate(40deg) scale(1.15) translate(var(--cover-x,0px),var(--cover-y,0px));}
+ .motion-ready .project.reveal.is-visible:hover {transform:translateY(-5px);}
+ .motion-ready .skill-tile.reveal.is-visible:hover {transform:translateY(-5px);}
+}
+#contact .contact-actions .btn > span:last-child {display:inline-block;transition:transform .25s;}
+#contact .contact-actions .btn:hover > span:last-child,#contact .contact-actions .btn:focus-visible > span:last-child {transform:translate(3px,-3px);}
+@media(prefers-reduced-motion:reduce) {
+ .hero .title .accent {color:#fff;background:none;}
+ .detail-motion .detail-enter {opacity:1!important;transform:none!important;}
+ .project-visual .cover-satellite {display:none;}
+ .journey-list::before {transform:none;}
+}
