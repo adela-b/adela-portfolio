@@ -225,3 +225,36 @@
   reduce.addEventListener?.('change',preferences);
   preferences();
 })();
+
+/* Contact scene parallax: layered landscape, with the moon anchored above the text. */
+(() => {
+  const section=document.getElementById('contact');
+  if(!section)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const fine=matchMedia('(hover: hover) and (pointer: fine)');
+  let px=0,py=0,frame=0;
+  function draw(){
+    frame=0;
+    const r=section.getBoundingClientRect();
+    const visible=r.bottom>0 && r.top<innerHeight;
+    section.classList.toggle('contact-in-view',visible&&!reduce.matches);
+    if(!visible)return;
+    const p=Math.max(-1,Math.min(1,(innerHeight/2-r.top-r.height/2)/(innerHeight*.7)));
+    section.style.setProperty('--contact-x',(reduce.matches?0:px).toFixed(1)+'px');
+    section.style.setProperty('--contact-y',(reduce.matches?0:py+p*18).toFixed(1)+'px');
+    if(r.top<innerHeight*.82&&r.bottom>0&&!reduce.matches)section.classList.add('contact-enter');
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(draw);}
+  section.addEventListener('pointermove',event=>{
+    if(!fine.matches||reduce.matches||event.pointerType==='touch')return;
+    const r=section.getBoundingClientRect();
+    px=((event.clientX-r.left)/r.width-.5)*32;
+    py=((event.clientY-r.top)/r.height-.5)*18;
+    schedule();
+  },{passive:true});
+  section.addEventListener('pointerleave',()=>{px=0;py=0;schedule();});
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  reduce.addEventListener?.('change',schedule);
+  schedule();
+})();
