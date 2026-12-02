@@ -375,3 +375,46 @@ html:has(body[data-theme="light"]) {scrollbar-color:#9a7bbb #eee5f4;}
 /* Keep the first frame of hero text for the moment the opening clears. */
 body:has(.opening-sequence) .hero .hero-left > * {animation-play-state:paused;}
 @media(prefers-reduced-motion:reduce) {#contact .closing-scene {opacity:1;}}
+
+/* Seamless chapter boundaries: soft horizontal light, no icons or extra rows. */
+main {
+  --divider-glow: rgba(169,139,240,.17);
+  --divider-soft: rgba(140,116,205,.075);
+  --divider-height: clamp(38px,5vw,76px);
+}
+body[data-theme="light"] main {
+  --divider-glow: rgba(130,93,180,.15);
+  --divider-soft: rgba(130,93,180,.065);
+}
+/* Use the common page background at section edges to avoid visible bands. */
+#about, #skills, #projects {background:transparent;}
+.chapter-atmosphere {
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 82%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 82%,transparent 100%);
+}
+/* Two matching halves form one glow across each shared boundary. */
+main > .hero::after,
+main > .section:not(#contact)::after,
+main > .section::before {
+  content:"";
+  position:absolute;
+  left:50%;
+  width:min(1100px,92%);
+  height:var(--divider-height);
+  transform:translateX(-50%);
+  pointer-events:none;
+  z-index:1;
+}
+main > .hero::after,
+main > .section:not(#contact)::after {
+  bottom:0;
+  background:radial-gradient(ellipse 50% 100% at 50% 100%,var(--divider-glow) 0%,var(--divider-soft) 38%,transparent 100%);
+}
+main > .section::before {
+  top:0;
+  background:radial-gradient(ellipse 50% 100% at 50% 0%,var(--divider-glow) 0%,var(--divider-soft) 38%,transparent 100%);
+}
+body[data-theme="light"] #contact .closing-scene {opacity:1;}
+@media(max-width:760px) {
+  main {--divider-height:40px;}
+}
