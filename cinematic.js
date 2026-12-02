@@ -165,31 +165,4 @@
     window.addEventListener('keydown',close,{once:true});
     window.addEventListener('pointerdown',close,{once:true});
   }
-
-  /* A continuous atmospheric transition inside each chapter, without extra rows. */
-  const chapters = [...document.querySelectorAll('main > section[id]')];
-  chapters.forEach(chapter => {
-    const glow = document.createElement('div');
-    glow.className = 'chapter-atmosphere';
-    glow.setAttribute('aria-hidden','true');
-    chapter.prepend(glow);
-  });
-  let frame = 0;
-  function update() {
-    frame = 0;
-    for (const chapter of chapters) {
-      const rect = chapter.getBoundingClientRect();
-      const vh = innerHeight;
-      const entry = Math.max(0,Math.min(1,(vh-rect.top)/(vh*.75)));
-      const exit = Math.max(0,Math.min(1,rect.bottom/(vh*.5)));
-      const intensity = reduce.matches ? .55 : entry*exit;
-      chapter.style.setProperty('--chapter-glow',intensity.toFixed(3));
-      chapter.style.setProperty('--chapter-drift',reduce.matches?'0px':((1-entry)*70-25).toFixed(1)+'px');
-    }
-  }
-  function schedule(){if(!frame)frame=requestAnimationFrame(update);}
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule,{passive:true});
-  reduce.addEventListener?.('change',schedule);
-  schedule();
 })();
