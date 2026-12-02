@@ -144,25 +144,3 @@
   reduce.addEventListener?.('change', schedule);
   schedule();
 })();
-
-
-/* Load local, user-approved screenshots only. Missing files retain the original cover. */
-(() => {
-  const covers = document.querySelectorAll('.project-visual[data-preview]');
-  covers.forEach(cover => {
-    const img = cover.querySelector('.preview-image');
-    const frame = cover.querySelector('.preview-frame');
-    if (!img || !frame) return;
-    img.addEventListener('load', () => {
-      if (img.naturalWidth > 0) {
-        cover.classList.add('has-preview');
-        frame.hidden = false;
-      }
-    }, {once:true});
-    img.addEventListener('error', () => {
-      cover.classList.remove('has-preview');
-      frame.hidden = true;
-    }, {once:true});
-    img.src = cover.dataset.preview;
-  });
-})();
