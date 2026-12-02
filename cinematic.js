@@ -144,3 +144,58 @@
   reduce.addEventListener?.('change', schedule);
   schedule();
 })();
+
+
+/* Cinematic opening and chapter thresholds; no scroll interception. */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let seen = false;
+  try {seen = sessionStorage.getItem('portfolioIntroSeen') === '1';} catch {}
+  if (!seen && !reduce.matches && !location.hash && window.scrollY < 10) {
+    const intro = document.createElement('div');
+    intro.className = 'opening-sequence';
+    intro.setAttribute('aria-hidden','true');
+    intro.innerHTML = '<div class="opening-mark"><strong>AB<span style="color:#a1dfed">.</span></strong><small>DESIGN / DEVELOPMENT</small></div>';
+    document.body.appendChild(intro);
+    try {sessionStorage.setItem('portfolioIntroSeen','1');} catch {}
+    const close = () => intro.remove();
+    intro.addEventListener('animationend', event => {if(event.target===intro)close();});
+    setTimeout(close, 1500);
+    window.addEventListener('keydown', close, {once:true});
+    window.addEventListener('pointerdown', close, {once:true});
+  }
+  const chapters = [...document.querySelectorAll('main > section[id]')];
+  const paths = ['M7 35 L34 11 L64 37 L92 17 L110 33','M7 27 L36 42 L58 13 L83 35 L110 20','M7 38 L32 18 L59 32 L84 10 L110 29','M7 20 L35 38 L58 16 L85 37 L110 19'];
+  const points = [[[7,35],[34,11],[64,37],[92,17],[110,33]],[[7,27],[36,42],[58,13],[83,35],[110,20]],[[7,38],[32,18],[59,32],[84,10],[110,29]],[[7,20],[35,38],[58,16],[85,37],[110,19]]];
+  const separators = chapters.map((chapter,i) => {
+    const el = document.createElement('div');
+    el.className = 'chapter-transition';
+    el.setAttribute('aria-hidden','true');
+    el.innerHTML = '<svg class="chapter-constellation" viewBox="0 0 116 58" focusable="false"><path d="'+paths[i]+'"/>'+points[i].map(([x,y],j)=>'<circle class="chapter-star" style="animation-delay:'+j*.12+'s" cx="'+x+'" cy="'+y+'" r="'+(j===2?2.5:1.5)+'"/>').join('')+'</svg>';
+    chapter.before(el);
+    return el;
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        entry.target.classList.toggle('chapter-visible',entry.isIntersecting);
+      });
+    },{threshold:.25});
+    separators.forEach(el=>observer.observe(el));
+  }
+  let frame=0;
+  function update() {
+    frame=0;
+    separators.forEach(el=>{
+      const rect=el.getBoundingClientRect();
+      if(rect.bottom<0||rect.top>innerHeight)return;
+      const shift=reduce.matches?0:Math.max(-13,Math.min(13,(innerHeight/2-rect.top-rect.height/2)*.035));
+      el.style.setProperty('--chapter-shift',shift.toFixed(1)+'px');
+    });
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  reduce.addEventListener?.('change',schedule);
+  schedule();
+})();
