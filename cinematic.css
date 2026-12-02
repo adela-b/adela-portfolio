@@ -286,3 +286,49 @@ body[data-theme="light"] .skill-orbit {color:var(--accent);}
  .skill-orbit {width:64px;height:64px;margin-bottom:6px;}
 }
 @media(prefers-reduced-motion:reduce) {.skill-tile .skill-orbit i {animation:none!important;}}
+
+
+/* Closing chapter: a night landscape, floating moon and clear contact links. */
+#contact {position:relative;overflow:hidden;min-height: min(900px, max(680px, 94svh));display:flex;align-items:center;justify-content:center;padding: clamp(240px, 31vw, 340px) 0 76px;background:#100f22;color:#f8f4ff;}
+.closing-scene {position:absolute;inset:0;pointer-events:none;z-index:0;}
+.closing-landscape {display:block;width:100%;height:100%;position:absolute;inset:0;}
+.closing-moon {animation:closing-moon-float 9s ease-in-out infinite alternate;}
+@keyframes closing-moon-float {from{transform:translateY(0)}to{transform:translateY(-16px)}}
+.closing-shade {position:absolute;inset:0;background:linear-gradient(180deg,#100f22 0%,transparent 16%,transparent 38%,#100f224d 58%,#100f22d4 91%,#100f22 100%);}
+#contact .closing-content {position:relative;z-index:2;max-width:1000px;}
+#contact .section-head {margin:0 auto 26px;}
+#contact .chapter-label {color:#dec6ff;}
+#contact .section-head h2 {font-size:clamp(2.65rem,6.8vw,6rem);line-height:.99;letter-spacing:-.065em;text-wrap:balance;color:#fff;}
+#contact .section-head h2 em {font-style:normal;color:#e0c4ff;}
+#contact .section-head p {color:#e3d9ed;max-width:540px;line-height:1.65;margin:18px auto 0;}
+#contact .closing-card {margin:0 auto;max-width:690px;padding:24px 28px;gap:16px;border:1px solid #e2c8ff30;background:#171327c9;box-shadow:0 18px 60px #08061645;backdrop-filter:blur(12px);}
+#contact .contact-desc {color:#e6daef;line-height:1.65;}
+#contact .contact-actions {gap:9px;}
+#contact .contact-actions .btn {color:#fff;border-color:#d8baff55;gap:10px;padding:11px 17px;min-height:44px;}
+#contact .contact-actions .closing-email {background:#e6d1ff;color:#21152e;border-color:transparent;font-weight:700;}
+#contact .contact-actions .closing-email:hover {background:#fff;box-shadow:0 0 24px #e3b9ff55;}
+.closing-address {font-size:.82rem;color:#d9cde5;overflow-wrap:anywhere;text-underline-offset:4px;}
+.closing-address:hover {text-decoration:underline;}
+.closing-top {display:inline-flex;align-items:center;gap:8px;margin-top:30px;min-height:44px;color:#e3d3f4;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;}
+.closing-top span {display:grid;place-items:center;border:1px solid #e3d3f455;width:30px;height:30px;border-radius:50%;font-size:1rem;transition:transform .25s;}
+.closing-top:hover span {transform:translateY(-4px);}
+#contact :focus-visible {outline:2px solid #e6d1ff;}
+body[data-theme="light"] #contact .closing-shade {background:linear-gradient(180deg,#f6f0f9 0%,transparent 14%,transparent 38%,#100f224d 58%,#100f22d4 91%,#100f22 100%);}
+@media(max-width:760px) {
+ #contact {min-height:760px;padding:235px 0 44px;}
+ #contact .closing-content {width:calc(100% - 36px);}
+ #contact .section-head {margin-bottom:20px;}
+ #contact .section-head h2 {font-size:clamp(2.5rem,10vw,4.2rem);}
+ #contact .section-head p {font-size:.92rem;margin:14px auto 0;}
+ #contact .closing-card {padding:20px 14px;gap:14px;}
+ #contact .contact-desc {font-size:.88rem;}
+ #contact .contact-actions .btn {font-size:.85rem;padding:10px 14px;}
+ #contact .contact-actions .closing-email {flex-basis:100%;justify-content:center;}
+ .closing-top {margin-top:20px;}
+}
+@media(max-width:360px) {
+ #contact {padding-top:215px;}
+ #contact .closing-content {width:calc(100% - 28px);}
+ #contact .section-head h2 {font-size:2.25rem;}
+}
+@media(prefers-reduced-motion:reduce) {.closing-moon {animation:none!important;}}
