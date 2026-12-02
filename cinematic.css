@@ -130,10 +130,10 @@ main > .section > .container,.footer > .container {position:relative;z-index:2;}
 body[data-theme="light"] .starfield {opacity:.6;}
 body[data-theme="light"] .drift-star {background:#9172bf;box-shadow:0 0 5px #aa80ce;}
 body[data-theme="light"] .shooting-star {background:linear-gradient(90deg,transparent,#9974bd55,#9872c9);}
-body.stars-paused .starfield *,body.stars-paused .scene .star,body.stars-paused .scene .planet {animation-play-state:paused;}
-.motion-toggle {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:40px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--text);font:inherit;font-size:.78rem;cursor:pointer;}
-.motion-toggle .motion-symbol {font-size:1rem;line-height:1;}
-.motion-toggle[aria-pressed="true"] {color:var(--accent);}
+
+
+
+
 .hero .hero-grid {min-width:0;}
 .hero .subtitle {text-wrap:pretty;}
 .hero .title {overflow-wrap:normal;}
@@ -152,10 +152,8 @@ body[data-theme="light"] .hero .scene-shade {background:radial-gradient(ellipse 
   .container {width:calc(100% - 36px);}
   .nav-inner {min-height:60px;padding:8px 0;gap:8px;}
   .nav-inner > div {gap:7px!important;}
-  .theme-toggle,.burger,.motion-toggle {min-width:44px;min-height:44px;}
+  .theme-toggle,.burger {min-width:44px;min-height:44px;}
   .theme-toggle {padding:8px 10px;gap:6px;}
-  .motion-toggle {padding:8px;}
-  .motion-label {display:none;}
   .mobile-menu {position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - 60px);overflow-y:auto;background:var(--bg);box-shadow:0 16px 26px #0004;padding:10px 18px 18px;}
   .mobile-menu a {min-height:44px;display:flex;align-items:center;}
   .hero {min-height:calc(100svh - 60px);padding:34px 0 26px;display:flex;flex-direction:column;gap:22px;justify-content:center;}
@@ -202,5 +200,38 @@ body[data-theme="light"] .hero .scene-shade {background:radial-gradient(ellipse 
 }
 @media(prefers-reduced-motion:reduce) {
   .starfield {display:none;}
-  .motion-toggle {display:none;}
 }
+
+/* Refined mobile navigation: floating animated panel, not a full-width bar. */
+@media (max-width:960px) {
+  .nav-inner {position:relative;z-index:2;}
+  .burger {position:relative;display:grid;place-content:center;gap:5px;border-radius:50%;background:var(--glass);transition:background .25s,border-color .25s;}
+  .burger span {width:19px;height:1.5px;margin:0;border-radius:2px;transition:transform .35s,opacity .2s;}
+  .burger[aria-expanded="true"] {border-color:var(--accent);background:var(--glass2);}
+  .burger[aria-expanded="true"] span:nth-child(1) {transform:translateY(6.5px) rotate(45deg);}
+  .burger[aria-expanded="true"] span:nth-child(2) {opacity:0;transform:scaleX(0);}
+  .burger[aria-expanded="true"] span:nth-child(3) {transform:translateY(-6.5px) rotate(-45deg);}
+  .mobile-menu,.mobile-menu.show {display:flex;position:absolute;top:calc(100% + 10px);left:auto;right:max(14px,5%);width:min(340px,calc(100% - 28px));padding:12px;gap:4px;max-height:calc(100dvh - 90px);overflow-y:auto;border:1px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--bg) 97%,var(--accent));box-shadow:0 24px 64px #08051c55;transform-origin:top right;transition:opacity .28s,transform .35s cubic-bezier(.2,.75,.2,1),visibility .35s;z-index:3;}
+  .mobile-menu {opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-10px) scale(.96);}
+  .mobile-menu.show {opacity:1;visibility:visible;pointer-events:auto;transform:none;}
+  .mobile-menu a {position:relative;display:flex;align-items:center;gap:12px;padding:14px 12px;min-height:52px;border-radius:12px;font-size:1.1rem;letter-spacing:-.025em;opacity:0;transform:translateX(10px);transition:opacity .3s,transform .35s,background .2s;}
+  .mobile-menu a::before {content:"0" counter(navitem);counter-increment:navitem;font-size:.65rem;letter-spacing:.12em;color:var(--accent);}
+  .mobile-menu {counter-reset:navitem;}
+  .mobile-menu a::after {content:"↗";margin-left:auto;font-size:.9rem;color:var(--accent);}
+  .mobile-menu.show a {opacity:1;transform:none;}
+  .mobile-menu.show a:nth-child(2) {transition-delay:.05s;}
+  .mobile-menu.show a:nth-child(3) {transition-delay:.10s;}
+  .mobile-menu.show a:nth-child(4) {transition-delay:.15s;}
+  .mobile-menu a[aria-current="location"] {background:var(--glass2);color:var(--accent);}
+}
+/* The same orbital cover motion on touch, activated by the visible card. */
+@media (hover:none), (pointer:coarse), (max-width:960px) {
+  .project.project-in-view {border-color:color-mix(in srgb,var(--accent) 65%,var(--line));}
+  .project.project-in-view .project-visual::before {animation:touch-orbit-one 3.5s ease-in-out infinite alternate;}
+  .project.project-in-view .project-visual::after {animation:touch-orbit-two 4s ease-in-out infinite alternate;}
+  .project.project-in-view .project-visual span {animation:touch-cover-mark 3.5s ease-in-out infinite alternate;}
+  .project:active .project-visual span {transform:scale(1.1);}
+}
+@keyframes touch-orbit-one {from{transform:rotate(-23deg) scale(1)}to{transform:rotate(-37deg) scale(1.2)}}
+@keyframes touch-orbit-two {from{transform:rotate(23deg) scale(1)}to{transform:rotate(40deg) scale(1.15)}}
+@keyframes touch-cover-mark {from{transform:scale(1)}to{transform:scale(1.08)}}
