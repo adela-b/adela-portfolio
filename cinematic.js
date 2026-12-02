@@ -104,27 +104,6 @@
   }
   field.appendChild(fragment);
   document.body.prepend(field);
-  const button=document.createElement('button');
-  button.className='motion-toggle';
-  button.type='button';
-  button.innerHTML='<span class="motion-symbol" aria-hidden="true">Ⅱ</span><span class="motion-label">Stars</span>';
-  const toggle=document.getElementById('themeToggle');
-  let paused=false;
-  try {paused=localStorage.getItem('starsPaused')==='true';}catch {}
-  function setPaused(value) {
-    paused=value;
-    document.body.classList.toggle('stars-paused',paused);
-    button.setAttribute('aria-pressed',String(paused));
-    button.setAttribute('aria-label',paused?'Resume star animation':'Pause star animation');
-    button.title=paused?'Resume star animation':'Pause star animation';
-    button.querySelector('.motion-symbol').textContent=paused?'▶':'Ⅱ';
-    try {localStorage.setItem('starsPaused',String(paused));}catch {}
-  }
-  if(toggle) {
-    toggle.before(button);
-    button.addEventListener('click',()=>setPaused(!paused));
-    setPaused(paused);
-  }
   const compact=matchMedia('(max-width:760px)');
   const sky=document.querySelector('.sky-layer');
   function updateScene() {
@@ -132,17 +111,36 @@
   }
   updateScene();
   if(compact.addEventListener) compact.addEventListener('change',updateScene);
-  const menu=document.getElementById('mobileMenu');
-  const burger=document.getElementById('burger');
-  const desktop=matchMedia('(min-width:961px)');
-  function closeMenu() {
-    if(!menu||!burger) return;
-    menu.classList.remove('show');
-    menu.setAttribute('aria-hidden','true');
-    burger.setAttribute('aria-expanded','false');
+})();
+
+/* Touch devices have no reliable hover: animate the visible project cover. */
+(() => {
+  const cards = [...document.querySelectorAll('.project')];
+  const touch = matchMedia('(hover: none), (pointer: coarse), (max-width: 960px)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+  function update() {
+    frame = 0;
+    let active = null, best = Infinity;
+    if (touch.matches && !reduce.matches) {
+      const center = innerHeight * .46;
+      for (const card of cards) {
+        const visual = card.querySelector('.project-visual');
+        if (!visual) continue;
+        const rect = visual.getBoundingClientRect();
+        const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 65);
+        if (visible < Math.min(rect.height * .35, 65)) continue;
+        const distance = Math.abs((rect.top + rect.bottom) / 2 - center);
+        if (distance < best) { best = distance; active = card; }
+      }
+    }
+    cards.forEach(card => card.classList.toggle('project-in-view', card === active));
   }
-  if(desktop.addEventListener) desktop.addEventListener('change',event=>{if(event.matches)closeMenu();});
-  document.addEventListener('keydown',event=>{
-    if(event.key==='Escape' && menu?.classList.contains('show')) {closeMenu();burger?.focus();}
-  });
+  function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule, {passive:true});
+  window.addEventListener('hashchange', schedule);
+  touch.addEventListener?.('change', schedule);
+  reduce.addEventListener?.('change', schedule);
+  schedule();
 })();
