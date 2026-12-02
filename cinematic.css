@@ -334,27 +334,24 @@ body[data-theme="light"] #contact .closing-shade {background:linear-gradient(180
 @media(prefers-reduced-motion:reduce) {.closing-moon {animation:none!important;}}
 
 
-/* Opening sequence: brief, non-blocking, shown once per tab. */
-.opening-sequence {position:fixed;inset:0;display:grid;place-items:center;z-index:100;pointer-events:none;background:#100f22;animation:opening-curtain 1.35s cubic-bezier(.65,0,.25,1) both;overflow:hidden;}
+/* Opening sequence: brief and non-blocking, on each document load. */
+.opening-sequence {position:fixed;inset:0;display:grid;place-items:center;z-index:100;pointer-events:none;background:#100f22;animation:opening-curtain 1.9s cubic-bezier(.65,0,.25,1) both;overflow:hidden;}
 .opening-mark {position:relative;display:grid;place-items:center;width:180px;height:180px;color:#e9d7ff;}
-.opening-mark strong {font-size:clamp(3.5rem,10vw,5.5rem);letter-spacing:-.12em;line-height:1;animation:opening-mark 1.15s cubic-bezier(.2,.7,.2,1) both;}
-.opening-mark::before,.opening-mark::after {content:"";position:absolute;inset:20px 0;border:1px solid #c4a4ff80;border-radius:50%;transform:rotate(-28deg) scaleY(.55);animation:opening-orbit 1.15s ease-out both;}
+.opening-mark strong {font-size:clamp(3.5rem,10vw,5.5rem);letter-spacing:-.12em;line-height:1;animation:opening-mark 1.6s cubic-bezier(.2,.7,.2,1) both;}
+.opening-mark::before,.opening-mark::after {content:"";position:absolute;inset:20px 0;border:1px solid #c4a4ff80;border-radius:50%;transform:rotate(-28deg) scaleY(.55);animation:opening-orbit 1.6s ease-out both;}
 .opening-mark::after {transform:rotate(35deg) scaleY(.55);animation-name:opening-orbit-two;}
-.opening-mark small {position:absolute;bottom:-12px;font-size:9px;letter-spacing:.26em;color:#d7b9ff;animation:opening-mark 1s ease both;}
-@keyframes opening-curtain {0%,45%{opacity:1;clip-path:inset(0 0 0 0);}100%{opacity:0;clip-path:inset(0 0 100% 0);}}
-@keyframes opening-mark {0%{opacity:0;transform:translateY(12px) scale(.85);}35%,68%{opacity:1;transform:none;}100%{opacity:0;transform:translateY(-22px) scale(1.13);}}
+.opening-mark small {position:absolute;bottom:-12px;font-size:9px;letter-spacing:.26em;color:#d7b9ff;animation:opening-mark 1.6s ease both;}
+@keyframes opening-curtain {0%,60%{opacity:1;clip-path:inset(0 0 0 0);}100%{opacity:0;clip-path:inset(0 0 100% 0);}}
+@keyframes opening-mark {0%{opacity:0;transform:translateY(12px) scale(.85);}25%,75%{opacity:1;transform:none;}100%{opacity:0;transform:translateY(-22px) scale(1.13);}}
 @keyframes opening-orbit {from{transform:rotate(-65deg) scaleY(.4);opacity:0;}to{transform:rotate(22deg) scale(1.25,.7);opacity:.8;}}
 @keyframes opening-orbit-two {from{transform:rotate(65deg) scaleY(.4);opacity:0;}to{transform:rotate(-22deg) scale(1.25,.7);opacity:.8;}}
-/* Chapter thresholds: a moving constellation and a gentle light sweep. */
-.chapter-transition {position:relative;overflow:hidden;height:clamp(66px,9vw,126px);display:flex;align-items:center;justify-content:center;pointer-events:none;--chapter-shift:0px;color:var(--accent);}
-.chapter-transition::before {content:"";position:absolute;width:min(780px,92%);height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 40%,transparent),transparent);}
-.chapter-transition::after {content:"";position:absolute;inset:0;background:radial-gradient(ellipse 36% 55% at 50% 50%,color-mix(in srgb,var(--accent) 9%,transparent),transparent);transform:translate3d(0,var(--chapter-shift),0);}
-.chapter-constellation {position:relative;z-index:1;width:116px;height:58px;display:block;overflow:visible;transform:translate3d(0,var(--chapter-shift),0);}
-.chapter-constellation path {stroke:currentColor;stroke-width:.7;opacity:.5;fill:none;}
-.chapter-constellation circle {fill:currentColor;opacity:.85;}
-.chapter-constellation .chapter-star {transform-box:fill-box;transform-origin:center;}
-.chapter-transition.chapter-visible .chapter-star {animation:chapter-twinkle 2.4s ease-in-out 2 alternate;}
-@keyframes chapter-twinkle {0%,100%{opacity:.45;transform:scale(.8);}50%{opacity:1;transform:scale(1.5);}}
+/* Atmosphere lives inside each section and adds no layout height. */
+.chapter-atmosphere {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:var(--chapter-glow,.55);--atmosphere-color:#a98bf0;}
+.chapter-atmosphere::before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 18%,color-mix(in srgb,var(--atmosphere-color) 16%,transparent),transparent 58%),radial-gradient(ellipse at 85% 75%,color-mix(in srgb,var(--atmosphere-color) 10%,transparent),transparent 55%);transform:translate3d(0,var(--chapter-drift,0px),0);}
+#skills .chapter-atmosphere {--atmosphere-color:#e0a4d7;}
+#projects .chapter-atmosphere {--atmosphere-color:#8f94f2;}
+#contact .chapter-atmosphere {display:none;}
+#contact .closing-scene {opacity:calc(.78 + var(--chapter-glow,.55)*.22);}
 .motion-ready .section-head.reveal {transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);}
 .motion-ready .section-head.reveal.is-visible,.motion-ready .section-head.reveal:focus-within {transform:none;}
 .motion-ready .section-head.is-visible h2 {animation:chapter-title-in .85s cubic-bezier(.2,.7,.2,1) both;}
@@ -366,13 +363,15 @@ html:has(body[data-theme="light"]) {scrollbar-color:#9a7bbb #eee5f4;}
 ::-webkit-scrollbar-track {background:#100f22;}
 ::-webkit-scrollbar-thumb {background:#8d72b2;border:2px solid #100f22;border-radius:12px;}
 @media(max-width:760px) {
- .chapter-transition {height:58px;}
- .chapter-constellation {width:92px;height:46px;}
  .opening-mark {width:136px;height:136px;}
 }
 @media(prefers-reduced-motion:reduce) {
  .opening-sequence {display:none!important;}
- .chapter-constellation,.chapter-transition::after {transform:none!important;}
+ .chapter-atmosphere::before {transform:none!important;}
  .motion-ready .section-head.reveal {transform:none!important;opacity:1!important;}
  .motion-ready .section-head.is-visible h2 {clip-path:none!important;transform:none!important;}
 }
+
+/* Keep the first frame of hero text for the moment the opening clears. */
+body:has(.opening-sequence) .hero .hero-left > * {animation-play-state:paused;}
+@media(prefers-reduced-motion:reduce) {#contact .closing-scene {opacity:1;}}
