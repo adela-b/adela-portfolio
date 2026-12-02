@@ -235,30 +235,3 @@ body[data-theme="light"] .hero .scene-shade {background:radial-gradient(ellipse 
 @keyframes touch-orbit-one {from{transform:rotate(-23deg) scale(1)}to{transform:rotate(-37deg) scale(1.2)}}
 @keyframes touch-orbit-two {from{transform:rotate(23deg) scale(1)}to{transform:rotate(40deg) scale(1.15)}}
 @keyframes touch-cover-mark {from{transform:scale(1)}to{transform:scale(1.08)}}
-
-
-/* Real project screenshots; keep the orbital cover when a preview is absent. */
-.project-visual .preview-fallback {display:grid;place-items:center;width:100%;height:100%;}
-.project-visual .preview-frame {position:absolute;inset:12% 8% 0;display:flex;flex-direction:column;border:1px solid #ffffff55;border-radius:10px 10px 0 0;background:#171525;overflow:hidden;box-shadow:0 18px 45px #0006;transform:translateY(7%);transition:transform .65s cubic-bezier(.2,.7,.2,1);}
-.project-visual .preview-frame[hidden],.project-visual.has-preview .preview-fallback {display:none;}
-.project-visual.has-preview {aspect-ratio:16/10;height:auto;min-height:180px;}
-.preview-toolbar {display:flex;align-items:center;gap:5px;padding:8px 10px;background:#211d30;color:#d2c8e6;flex-shrink:0;}
-.preview-toolbar i {height:6px;width:6px;background:#9b8aaa;border-radius:50%;}
-.preview-toolbar i:nth-child(1) {background:#e9a1b4;}
-.preview-toolbar i:nth-child(2) {background:#dfc18b;}
-.preview-toolbar i:nth-child(3) {background:#9dd7c8;}
-.project-visual .preview-toolbar span {font-size:8px;letter-spacing:.12em;text-shadow:none;font-weight:400;margin-left:auto;animation:none;transform:none;}
-.project-visual .preview-image {display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:top center;}
-.project-visual.has-preview small {top:8px;left:12px;font-size:9px;z-index:2;}
-.project:hover .preview-frame,.project:focus-within .preview-frame {transform:translateY(0) scale(1.045);}
-@media (hover:none),(pointer:coarse),(max-width:960px) {
-  .project.project-in-view .preview-frame {animation:preview-float 4s ease-in-out infinite alternate;}
-}
-@keyframes preview-float {from{transform:translateY(7%)}to{transform:translateY(0) scale(1.035)}}
-@media(max-width:760px) {
-  .project-visual.has-preview {min-height:145px;}
-  .project-visual .preview-frame {inset:15% 6% 0;}
-}
-@media(prefers-reduced-motion:reduce) {
-  .project-visual .preview-frame {transform:none!important;animation:none!important;}
-}
