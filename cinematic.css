@@ -345,13 +345,6 @@ body[data-theme="light"] #contact .closing-shade {background:linear-gradient(180
 @keyframes opening-mark {0%{opacity:0;transform:translateY(12px) scale(.85);}25%,75%{opacity:1;transform:none;}100%{opacity:0;transform:translateY(-22px) scale(1.13);}}
 @keyframes opening-orbit {from{transform:rotate(-65deg) scaleY(.4);opacity:0;}to{transform:rotate(22deg) scale(1.25,.7);opacity:.8;}}
 @keyframes opening-orbit-two {from{transform:rotate(65deg) scaleY(.4);opacity:0;}to{transform:rotate(-22deg) scale(1.25,.7);opacity:.8;}}
-/* Atmosphere lives inside each section and adds no layout height. */
-.chapter-atmosphere {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:var(--chapter-glow,.55);--atmosphere-color:#a98bf0;}
-.chapter-atmosphere::before {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 18%,color-mix(in srgb,var(--atmosphere-color) 16%,transparent),transparent 58%),radial-gradient(ellipse at 85% 75%,color-mix(in srgb,var(--atmosphere-color) 10%,transparent),transparent 55%);transform:translate3d(0,var(--chapter-drift,0px),0);}
-#skills .chapter-atmosphere {--atmosphere-color:#e0a4d7;}
-#projects .chapter-atmosphere {--atmosphere-color:#8f94f2;}
-#contact .chapter-atmosphere {display:none;}
-#contact .closing-scene {opacity:calc(.78 + var(--chapter-glow,.55)*.22);}
 .motion-ready .section-head.reveal {transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);}
 .motion-ready .section-head.reveal.is-visible,.motion-ready .section-head.reveal:focus-within {transform:none;}
 .motion-ready .section-head.is-visible h2 {animation:chapter-title-in .85s cubic-bezier(.2,.7,.2,1) both;}
@@ -367,54 +360,9 @@ html:has(body[data-theme="light"]) {scrollbar-color:#9a7bbb #eee5f4;}
 }
 @media(prefers-reduced-motion:reduce) {
  .opening-sequence {display:none!important;}
- .chapter-atmosphere::before {transform:none!important;}
  .motion-ready .section-head.reveal {transform:none!important;opacity:1!important;}
  .motion-ready .section-head.is-visible h2 {clip-path:none!important;transform:none!important;}
 }
 
 /* Keep the first frame of hero text for the moment the opening clears. */
 body:has(.opening-sequence) .hero .hero-left > * {animation-play-state:paused;}
-@media(prefers-reduced-motion:reduce) {#contact .closing-scene {opacity:1;}}
-
-/* Seamless chapter boundaries: soft horizontal light, no icons or extra rows. */
-main {
-  --divider-glow: rgba(169,139,240,.17);
-  --divider-soft: rgba(140,116,205,.075);
-  --divider-height: clamp(38px,5vw,76px);
-}
-body[data-theme="light"] main {
-  --divider-glow: rgba(130,93,180,.15);
-  --divider-soft: rgba(130,93,180,.065);
-}
-/* Use the common page background at section edges to avoid visible bands. */
-#about, #skills, #projects {background:transparent;}
-.chapter-atmosphere {
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 82%,transparent 100%);
-  mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 82%,transparent 100%);
-}
-/* Two matching halves form one glow across each shared boundary. */
-main > .hero::after,
-main > .section:not(#contact)::after,
-main > .section::before {
-  content:"";
-  position:absolute;
-  left:50%;
-  width:min(1100px,92%);
-  height:var(--divider-height);
-  transform:translateX(-50%);
-  pointer-events:none;
-  z-index:1;
-}
-main > .hero::after,
-main > .section:not(#contact)::after {
-  bottom:0;
-  background:radial-gradient(ellipse 50% 100% at 50% 100%,var(--divider-glow) 0%,var(--divider-soft) 38%,transparent 100%);
-}
-main > .section::before {
-  top:0;
-  background:radial-gradient(ellipse 50% 100% at 50% 0%,var(--divider-glow) 0%,var(--divider-soft) 38%,transparent 100%);
-}
-body[data-theme="light"] #contact .closing-scene {opacity:1;}
-@media(max-width:760px) {
-  main {--divider-height:40px;}
-}
