@@ -25,8 +25,10 @@
     />
 
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="cinematic.css" />
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <header class="nav">
       <div class="container nav-inner">
         <a class="brand" href="#top">AB<span class="dot"></span></a>
@@ -70,15 +72,42 @@
 
     <main id="top">
       <section class="hero">
+        <div class="scene" aria-hidden="true">
+          <svg class="sky-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#211943"/><stop offset=".48" stop-color="#69457e"/><stop offset=".76" stop-color="#d18799"/><stop offset="1" stop-color="#e4b1ad"/></linearGradient><radialGradient id="moon"><stop stop-color="#fff0cd"/><stop offset=".7" stop-color="#e5bdde"/><stop offset="1" stop-color="#b6a1e3"/></radialGradient><radialGradient id="halo"><stop stop-color="#edbadc" stop-opacity=".5"/><stop offset="1" stop-color="#e7b2df" stop-opacity="0"/></radialGradient></defs>
+            <rect width="1440" height="900" fill="url(#sky)"/><circle class="star" cx="31" cy="17" r="2" opacity="0.28" fill="#fff" style="animation-delay:0s"/><circle class="" cx="168" cy="100" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:0.27s"/><circle class="" cx="305" cy="183" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:0.54s"/><circle class="" cx="442" cy="266" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:0.81s"/><circle class="" cx="579" cy="349" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:1.08s"/><circle class="star" cx="716" cy="432" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:1.35s"/><circle class="" cx="853" cy="45" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:1.62s"/><circle class="" cx="990" cy="128" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="" cx="1127" cy="211" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:2.16s"/><circle class="" cx="1264" cy="294" r="2" opacity="0.48000000000000004" fill="#fff" style="animation-delay:0s"/><circle class="star" cx="1401" cy="377" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:0.27s"/><circle class="" cx="98" cy="460" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:0.54s"/><circle class="" cx="235" cy="73" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:0.81s"/><circle class="" cx="372" cy="156" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:1.08s"/><circle class="" cx="509" cy="239" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:1.35s"/><circle class="star" cx="646" cy="322" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:1.62s"/><circle class="" cx="783" cy="405" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="" cx="920" cy="18" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:2.16s"/><circle class="" cx="1057" cy="101" r="2" opacity="0.68" fill="#fff" style="animation-delay:0s"/><circle class="" cx="1194" cy="184" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:0.27s"/><circle class="star" cx="1331" cy="267" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:0.54s"/><circle class="" cx="28" cy="350" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:0.81s"/><circle class="" cx="165" cy="433" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:1.08s"/><circle class="" cx="302" cy="46" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:1.35s"/><circle class="" cx="439" cy="129" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:1.62s"/><circle class="star" cx="576" cy="212" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="" cx="713" cy="295" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:2.16s"/><circle class="" cx="850" cy="378" r="2" opacity="0.8800000000000001" fill="#fff" style="animation-delay:0s"/><circle class="" cx="987" cy="461" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:0.27s"/><circle class="" cx="1124" cy="74" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:0.54s"/><circle class="star" cx="1261" cy="157" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:0.81s"/><circle class="" cx="1398" cy="240" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:1.08s"/><circle class="" cx="95" cy="323" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:1.35s"/><circle class="" cx="232" cy="406" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:1.62s"/><circle class="" cx="369" cy="19" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="star" cx="506" cy="102" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:2.16s"/><circle class="" cx="643" cy="185" r="2" opacity="0.38" fill="#fff" style="animation-delay:0s"/><circle class="" cx="780" cy="268" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:0.27s"/><circle class="" cx="917" cy="351" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:0.54s"/><circle class="" cx="1054" cy="434" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:0.81s"/><circle class="star" cx="1191" cy="47" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:1.08s"/><circle class="" cx="1328" cy="130" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:1.35s"/><circle class="" cx="25" cy="213" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:1.62s"/><circle class="" cx="162" cy="296" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="" cx="299" cy="379" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:2.16s"/><circle class="star" cx="436" cy="462" r="2" opacity="0.5800000000000001" fill="#fff" style="animation-delay:0s"/><circle class="" cx="573" cy="75" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:0.27s"/><circle class="" cx="710" cy="158" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:0.54s"/><circle class="" cx="847" cy="241" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:0.81s"/><circle class="" cx="984" cy="324" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:1.08s"/><circle class="star" cx="1121" cy="407" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:1.35s"/><circle class="" cx="1258" cy="20" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:1.62s"/><circle class="" cx="1395" cy="103" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="" cx="92" cy="186" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:2.16s"/><circle class="" cx="229" cy="269" r="2" opacity="0.78" fill="#fff" style="animation-delay:0s"/><circle class="star" cx="366" cy="352" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:0.27s"/><circle class="" cx="503" cy="435" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:0.54s"/><circle class="" cx="640" cy="48" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:0.81s"/><circle class="" cx="777" cy="131" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:1.08s"/><circle class="" cx="914" cy="214" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:1.35s"/><circle class="star" cx="1051" cy="297" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:1.62s"/><circle class="" cx="1188" cy="380" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="" cx="1325" cy="463" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:2.16s"/><circle class="" cx="22" cy="76" r="2" opacity="0.28" fill="#fff" style="animation-delay:0s"/><circle class="" cx="159" cy="159" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:0.27s"/>
+            <circle cx="1090" cy="190" r="185" fill="url(#halo)"/>
+            <g class="planet"><circle cx="1090" cy="190" r="88" fill="url(#moon)"/><path d="M1010 216Q1070 253 1169 157M1018 147Q1070 186 1170 208" fill="none" stroke="#8d75b0" stroke-width="12" opacity=".24"/><ellipse cx="1090" cy="190" rx="140" ry="28" transform="rotate(-24 1090 190)" fill="none" stroke="#f0d0eb" stroke-width="2" opacity=".65"/></g>
+            <path d="M-20 433Q120 390 250 423T520 412T780 428T1110 393T1450 412" fill="none" stroke="#f6c8ce" stroke-width="16" opacity=".12"/>
+          </svg>
+          <svg class="far-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M0 650 145 476 225 505 410 310 465 384 520 355 670 555 790 467 934 278 1020 418 1070 366 1250 564 1440 430V900H0Z" fill="#6a548a"/>
+            <path d="M145 476 225 505 410 310 349 527 275 624ZM410 310 465 384 520 355 496 520 349 527ZM790 467 934 278 879 509 840 625ZM934 278 1020 418 1070 366 1030 540 879 509ZM1250 564 1440 430 1390 661Z" fill="#a58bb7"/>
+            <path d="M350 378 410 310 465 384 445 380 421 360 397 392 380 373ZM881 345 934 278 1020 418 981 389 947 343 921 368Z" fill="#d6bbd8"/>
+          </svg>
+          <svg class="mid-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M0 564 120 516 260 620 350 562 490 700 630 628 745 690 945 567 1030 621 1190 490 1280 566 1440 505V900H0Z" fill="#423460"/>
+            <path d="M0 564 120 516 103 678 0 734ZM260 620 350 562 410 741 245 735ZM945 567 1030 621 1190 490 1130 695 980 747ZM1190 490 1280 566 1440 505 1380 711 1130 695Z" fill="#584371"/>
+            <path d="M0 765Q260 686 470 779T920 767T1440 720V900H0Z" fill="#372d54"/>
+            <path d="M460 900 638 790 790 765 1010 720 860 793 740 900Z" fill="#b78ba9" opacity=".65"/>
+            <g fill="#2e294e"><path d="M32 760v-28h24v28z"/><path d="M97 760v-57h29v57z"/><path d="M162 760v-86h34v86z"/><path d="M227 760v-115h39v115z"/><path d="M292 760v-42h24v42z"/><path d="M357 760v-71h29v71z"/><path d="M422 760v-100h34v100z"/><path d="M487 760v-129h39v129z"/><path d="M552 760v-56h24v56z"/><path d="M617 760v-85h29v85z"/><path d="M682 760v-114h34v114z"/><path d="M747 760v-41h39v41z"/><path d="M812 760v-70h24v70z"/><path d="M877 760v-99h29v99z"/><path d="M942 760v-128h34v128z"/><path d="M1007 760v-55h39v55z"/><path d="M1072 760v-84h24v84z"/><path d="M1137 760v-113h29v113z"/><path d="M1202 760v-40h34v40z"/><path d="M1267 760v-69h39v69z"/><path d="M1332 760v-98h24v98z"/><path d="M1397 760v-127h29v127z"/></g>
+            <g fill="#f5c3aa" opacity=".65"><rect x="42" y="735" width="4" height="6"/><rect x="107" y="723" width="4" height="6"/><rect x="172" y="711" width="4" height="6"/><rect x="237" y="735" width="4" height="6"/><rect x="302" y="723" width="4" height="6"/><rect x="367" y="711" width="4" height="6"/><rect x="432" y="735" width="4" height="6"/><rect x="497" y="723" width="4" height="6"/><rect x="562" y="711" width="4" height="6"/><rect x="627" y="735" width="4" height="6"/><rect x="692" y="723" width="4" height="6"/><rect x="757" y="711" width="4" height="6"/><rect x="822" y="735" width="4" height="6"/><rect x="887" y="723" width="4" height="6"/><rect x="952" y="711" width="4" height="6"/><rect x="1017" y="735" width="4" height="6"/><rect x="1082" y="723" width="4" height="6"/><rect x="1147" y="711" width="4" height="6"/><rect x="1212" y="735" width="4" height="6"/><rect x="1277" y="723" width="4" height="6"/><rect x="1342" y="711" width="4" height="6"/><rect x="1407" y="735" width="4" height="6"/><rect x="42" y="723" width="4" height="6"/><rect x="107" y="711" width="4" height="6"/><rect x="172" y="735" width="4" height="6"/><rect x="237" y="723" width="4" height="6"/><rect x="302" y="711" width="4" height="6"/><rect x="367" y="735" width="4" height="6"/><rect x="432" y="723" width="4" height="6"/><rect x="497" y="711" width="4" height="6"/><rect x="562" y="735" width="4" height="6"/><rect x="627" y="723" width="4" height="6"/><rect x="692" y="711" width="4" height="6"/><rect x="757" y="735" width="4" height="6"/><rect x="822" y="723" width="4" height="6"/><rect x="887" y="711" width="4" height="6"/></g>
+          </svg>
+          <svg class="near-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M0 720 120 753 250 710 380 811 450 900H0ZM1440 681 1310 732 1235 702 1090 799 980 900H1440Z" fill="#201a39"/>
+            <path d="M0 720 120 753 58 826 0 807ZM250 710 380 811 213 835 120 753ZM1440 681 1310 732 1378 807 1440 771ZM1235 702 1090 799 1254 825 1310 732Z" fill="#33284c"/>
+            <path d="M0 842 142 812 280 865 410 900H0ZM1440 828 1320 804 1180 871 1020 900H1440Z" fill="#151329"/>
+          </svg><div class="scene-shade"></div>
+        </div>
         <div class="container hero-grid">
           <div class="hero-left">
             <p class="kicker">
               Junior Web Developer • Junior Software Engineer
             </p>
             <h1 class="title">
-              Hi, I’m <span class="accent">Adela Balliu</span>. I build clean,
-              responsive web experiences.
+              <span class="accent">Adela Balliu</span>
             </h1>
+            <p class="hero-tagline">Design-minded. Developer at heart.</p>
             <p class="subtitle">
               ICT graduate with foundational skills in HTML, CSS, JavaScript,
               Java and MySQL. Motivated to grow through real projects and
@@ -106,7 +135,7 @@
             </div>
           </div>
 
-          <div class="hero-right">
+          <div class="hero-right" hidden>
             <div class="card glow">
               <div class="card-header">
                 <p class="card-title">Quick Summary</p>
@@ -124,13 +153,14 @@
             </div>
           </div>
         </div>
+        <a class="scroll-cue" href="#about">Explore</a>
       </section>
 
       <section class="section" id="about">
         <div class="container">
           <div class="section-head">
-            <h2>About</h2>
-            <p>Short and professional — focused on value.</p>
+            <div><span class="chapter-label">01 / Behind the work</span><h2>About me</h2></div>
+            <p>A little about who I am and how I work.</p>
           </div>
 
           <div class="two-col">
@@ -171,7 +201,7 @@
       <section class="section" id="skills">
         <div class="container">
           <div class="section-head">
-            <h2>Skills</h2>
+            <div><span class="chapter-label">02 / The toolkit</span><h2>Skills</h2></div>
             <p>What I use to build and learn.</p>
           </div>
 
@@ -179,7 +209,7 @@
             <div class="tile">
               <h3>Frontend</h3>
               <div class="chips">
-                <span>HTML5</span><span>CSS3</span><span>JavaScript</span
+                <span>HTML5</span><span>CSS3</span><span>React</span><span>JavaScript</span
                 ><span>Responsive UI</span>
               </div>
             </div>
@@ -187,7 +217,7 @@
             <div class="tile">
               <h3>Backend</h3>
               <div class="chips">
-                <span>Java</span><span>Basic OOP</span><span>MySQL</span>
+                <span>Java</span><span>Basic OOP</span><span>MySQL</span><span>Firebase</span><span>Firestore</span>
               </div>
             </div>
 
@@ -195,7 +225,7 @@
               <h3>Tools</h3>
               <div class="chips">
                 <span>GitHub</span><span>VS Code</span><span>NetBeans</span
-                ><span>Figma</span>
+                ><span>Figma</span><span>Vite</span>
               </div>
             </div>
           </div>
@@ -204,9 +234,10 @@
 
       <section class="section" id="projects">
         <div class="container">
+          <div class="section-head"><div><span class="chapter-label">03 / Selected work</span><h2>Projects</h2></div><p>A collection of digital experiences, experiments and practical applications.</p></div>
           <div class="projects">
             <!--- PRESTIGE AUTO ALBANIA --->
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#527a95"><small>Automotive / 01</small><span>PA</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>Prestige Auto Albania</h3>
                 <div class="tags">
@@ -233,9 +264,9 @@
                   Visit Website
                 </a>
               </div>
-            </article>
+            </div></article>
             <!-- ASA EDUCATION -->
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#a16a67"><small>Education / 02</small><span>ASA</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>ASA Education – Art Academy Management Platform</h3>
                 <div class="tags">
@@ -271,10 +302,10 @@
                   Demo Repository
                 </a>
               </div>
-            </article>
+            </div></article>
 
             <!-- EVENTS -->
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#9e668f"><small>Events / 03</small><span>EV</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>Events Website</h3>
                 <div class="tags">
@@ -304,10 +335,10 @@
                   GitHub
                 </a>
               </div>
-            </article>
+            </div></article>
 
             <!-- BATTLE QUEST -->
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#5c65b0"><small>Java game / 04</small><span>BQ</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>Battle Quest (Java Game)</h3>
                 <div class="tags">
@@ -329,11 +360,11 @@
                   GitHub Release
                 </a>
               </div>
-            </article>
+            </div></article>
 
             <!--Azzura electronic shop  -->
 
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#407f83"><small>eCommerce / 05</small><span>AZ</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>Azura – Modern eCommerce Website</h3>
                 <div class="tags">
@@ -364,10 +395,10 @@
                   GitHub
                 </a>
               </div>
-            </article>
+            </div></article>
 
             <!-- RAKORDO SALARY CALCULATOR -->
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#6267a7"><small>Payroll tool / 06</small><span>R / 01</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>Rakordo – Salary Calculator</h3>
                 <div class="tags">
@@ -385,10 +416,10 @@
                 <a class="btn small" href="https://adela-b.github.io/calculator/" target="_blank" rel="noopener noreferrer">Live Demo</a>
                 <a class="btn small ghost" href="https://github.com/adela-b/calculator" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
-            </article>
+            </div></article>
 
             <!-- RAKORDO LANDING PAGE -->
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#805ba8"><small>Landing page / 07</small><span>R / 02</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>Rakordo – Coming Soon Landing Page</h3>
                 <div class="tags">
@@ -407,7 +438,7 @@
                 <a class="btn small" href="https://adela-b.github.io/rakordo/" target="_blank" rel="noopener noreferrer">Live Demo</a>
                 <a class="btn small ghost" href="https://github.com/adela-b/rakordo" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
-            </article>
+            </div></article>
           </div>
         </div>
       </section>
@@ -415,8 +446,8 @@
       <section class="section" id="contact">
         <div class="container">
           <div class="section-head">
-            <h2>Contact</h2>
-            <p>Simple, clear, and recruiter-friendly.</p>
+            <div><span class="chapter-label">04 / Next chapter</span><h2>Let’s connect.</h2></div>
+            <p>Open to new opportunities and meaningful collaborations.</p>
           </div>
 
           <div class="contact-card">
@@ -460,6 +491,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="cinematic.js"></script>
   </body>
 </html>
 <!-- test change -->
