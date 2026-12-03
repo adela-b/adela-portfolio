@@ -12,7 +12,8 @@
     const scroll = window.scrollY;
     const max = root.scrollHeight - innerHeight;
     root.style.setProperty('--progress', max > 0 ? Math.min(1, Math.max(0, scroll / max)) : 0);
-    if (hero && !reduce.matches) {
+    if (hero) hero.classList.toggle('hero-offscreen',hero.getBoundingClientRect().bottom <= 0);
+    if (hero && !reduce.matches && !hero.classList.contains('hero-offscreen')) {
       x += (targetX - x) * .12;
       y += (targetY - y) * .12;
       hero.style.setProperty('--mx', x.toFixed(2) + 'px');
