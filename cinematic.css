@@ -348,7 +348,7 @@ body[data-theme="light"] #contact .closing-shade {background:linear-gradient(180
 .motion-ready .section-head.reveal {transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);}
 .motion-ready .section-head.reveal.is-visible,.motion-ready .section-head.reveal:focus-within {transform:none;}
 .motion-ready .section-head.is-visible h2 {animation:chapter-title-in .85s cubic-bezier(.2,.7,.2,1) both;}
-@keyframes chapter-title-in {from{clip-path:inset(0 0 100% 0);transform:translateY(14px);}to{clip-path:inset(0);transform:none;}}
+@keyframes chapter-title-in {from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
 /* Native scrolling retained. */
 html {scrollbar-width:thin;scrollbar-color:#8d72b2 #100f22;}
 html:has(body[data-theme="light"]) {scrollbar-color:#9a7bbb #eee5f4;}
@@ -471,4 +471,100 @@ body:has(.opening-sequence) .hero .title .accent {animation-play-state:paused;}
 @media(prefers-reduced-motion:reduce) {
  .closing-far,.closing-mid,.closing-near {transform:none!important;}
  .closing-reflection,.closing-moon,.closing-moon-slot,.closing-top {animation:none!important;}
+}
+
+/* Typography: allow full descenders and avoid clipping the final animation frame. */
+.section-head h2 {line-height:1.15;}
+#contact .section-head h2 {line-height:1.12;}
+.hero .title {line-height:1.1;}
+.hero .title .accent {padding-block:.025em .075em;}
+.motion-ready .section-head.is-visible h2 {clip-path:none;}
+
+/* DAY / NIGHT: use the same illustrated layers and parallax in both themes. */
+body[data-theme="light"] .scene {background:#dce9f5;}
+body[data-theme="light"] #sky stop:nth-child(1) {stop-color:#b7d8f2;}
+body[data-theme="light"] #sky stop:nth-child(2) {stop-color:#d9e5f4;}
+body[data-theme="light"] #sky stop:nth-child(3) {stop-color:#f8dfcf;}
+body[data-theme="light"] #sky stop:nth-child(4) {stop-color:#fff2dc;}
+body[data-theme="light"] #moon stop:nth-child(1),
+body[data-theme="light"] #closing-moon stop:nth-child(1) {stop-color:#fff9cf;}
+body[data-theme="light"] #moon stop:nth-child(2),
+body[data-theme="light"] #closing-moon stop:nth-child(2) {stop-color:#ffd88b;}
+body[data-theme="light"] #moon stop:nth-child(3),
+body[data-theme="light"] #closing-moon stop:nth-child(3) {stop-color:#f4ac58;}
+body[data-theme="light"] #halo stop,
+body[data-theme="light"] #closing-halo stop {stop-color:#ffd176;}
+body[data-theme="light"] #halo stop:first-child,
+body[data-theme="light"] #closing-halo stop:first-child {stop-opacity:.55;}
+body[data-theme="light"] .planet > :not(circle),
+body[data-theme="light"] .closing-moon > path,
+body[data-theme="light"] .closing-moon > circle:not([fill^="url("]) {display:none;}
+body[data-theme="light"] .sky-layer > circle:not([fill="url(#halo)"]),
+body[data-theme="light"] .contact-landscape > g[fill="#b7a2cb"] {visibility:hidden;}
+body[data-theme="light"] .sky-layer > path:last-child {stroke:#fff;opacity:.65;stroke-width:22px;}
+body[data-theme="light"] .far-layer > path:nth-of-type(1) {fill:#a3b5ce;}
+body[data-theme="light"] .far-layer > path:nth-of-type(2) {fill:#c6c8dd;}
+body[data-theme="light"] .far-layer > path:nth-of-type(3) {fill:#fff3e8;}
+body[data-theme="light"] .mid-layer > path:nth-of-type(1) {fill:#91a8bc;}
+body[data-theme="light"] .mid-layer > path:nth-of-type(2) {fill:#b2becf;}
+body[data-theme="light"] .mid-layer > path:nth-of-type(3) {fill:#a2b9bd;}
+body[data-theme="light"] .mid-layer > path:nth-of-type(4) {fill:#e4c3a6;}
+body[data-theme="light"] .mid-layer > g[fill="#2e294e"] {fill:#8496ac;}
+body[data-theme="light"] .mid-layer > g[fill="#f5c3aa"] {fill:#f8e6be;opacity:.6;}
+body[data-theme="light"] .near-layer > path:nth-of-type(1) {fill:#829eaa;}
+body[data-theme="light"] .near-layer > path:nth-of-type(2) {fill:#adc2c5;}
+body[data-theme="light"] .near-layer > path:nth-of-type(3) {fill:#71929f;}
+body[data-theme="light"] .hero .scene-shade {
+ background:radial-gradient(ellipse at 50% 43%,#fffaf3d9 0%,#fffaf38c 32%,#fffaf300 72%),linear-gradient(0deg,var(--bg) 0%,transparent 21%);
+}
+body[data-theme="light"] .hero {color:#251e3b;}
+body[data-theme="light"] .hero .title .accent {
+ color:transparent;background:linear-gradient(110deg,#29223f 28%,#7046a9 46%,#276174 53%,#29223f 72%);
+ background-size:250% 100%;background-position:100% 50%;background-clip:text;-webkit-background-clip:text;
+}
+body[data-theme="light"] .hero .subtitle {color:#403951;}
+body[data-theme="light"] .hero .kicker {color:#49385c;background:#fffaf3be;border-color:#5e4b7a45;}
+body[data-theme="light"] .hero .meta {color:#3c334e;}
+body[data-theme="light"] .hero .meta span {background:#fffaf3c9;border-color:#5e4b7a40;}
+body[data-theme="light"] .hero .btn {color:#2d2341;background:#fffaf3d9;border-color:#5e4b7a55;}
+body[data-theme="light"] .hero .btn.primary {color:#fff;background:#62458d;border-color:#62458d;}
+body[data-theme="light"] .scroll-cue {color:#40334f;}
+body[data-theme="light"] .scroll-cue:after {background:linear-gradient(#62458d,transparent);}
+
+/* A warm daytime valley at the end of the page. */
+body[data-theme="light"] #contact {background:#f6f0f9;color:#251e3b;}
+body[data-theme="light"] #closing-sky stop:nth-child(1) {stop-color:#dce8f5;}
+body[data-theme="light"] #closing-sky stop:nth-child(2) {stop-color:#d8e4ee;}
+body[data-theme="light"] #closing-sky stop:nth-child(3) {stop-color:#f5d9bd;}
+body[data-theme="light"] .closing-far > path:nth-of-type(1) {fill:#a5b4cc;}
+body[data-theme="light"] .closing-far > path:nth-of-type(2) {fill:#d0cce0;}
+body[data-theme="light"] .closing-mid > path:nth-of-type(1) {fill:#96aebc;}
+body[data-theme="light"] .closing-mid > path:nth-of-type(2) {fill:#a9c2c2;}
+body[data-theme="light"] .closing-near > path:nth-of-type(1) {fill:#86a5ad;}
+body[data-theme="light"] .closing-near > path:nth-of-type(2) {fill:#7897a2;}
+body[data-theme="light"] #closing-water stop:nth-child(1) {stop-color:#f1c085;}
+body[data-theme="light"] #closing-water stop:nth-child(2) {stop-color:#9db8c2;}
+body[data-theme="light"] .closing-reflection > path:nth-of-type(2) {stroke:#fff4c9;}
+body[data-theme="light"] #contact .closing-shade {
+ background:linear-gradient(180deg,var(--bg) 0%,transparent 20%,transparent 43%,#fff9f278 65%,var(--bg) 100%);
+}
+body[data-theme="light"] #contact .chapter-label {color:#62458d;}
+body[data-theme="light"] #contact .section-head h2 {color:#251e3b;}
+body[data-theme="light"] #contact .section-head h2 em {color:#62458d;}
+body[data-theme="light"] #contact .section-head p,
+body[data-theme="light"] #contact .contact-desc {color:#403951;}
+body[data-theme="light"] #contact .closing-card {background:#fffaf5df;border-color:#6b56843d;box-shadow:0 18px 60px #45345415;}
+body[data-theme="light"] #contact .contact-actions .btn {background:#fffaf5;color:#342648;border-color:#6b56845e;}
+body[data-theme="light"] #contact .contact-actions .closing-email {background:#62458d;color:#fff;border-color:transparent;}
+body[data-theme="light"] #contact .contact-actions .closing-email:hover {background:#513675;}
+body[data-theme="light"] .closing-address,body[data-theme="light"] .closing-top {color:#49385c;}
+body[data-theme="light"] .closing-top span {border-color:#62458d65;}
+body[data-theme="light"] #contact :focus-visible {outline-color:#62458d;}
+body[data-theme="light"] .starfield {opacity:.24;}
+body[data-theme="light"] .shooting-star {display:none;}
+@media(max-width:760px) {
+ body[data-theme="light"] .hero .scene-shade {background:radial-gradient(ellipse at 50% 45%,#fffaf3e8 0%,#fffaf38c 50%,transparent 85%),linear-gradient(0deg,var(--bg),transparent 24%);}
+}
+@media(prefers-reduced-motion:reduce) {
+ body[data-theme="light"] .hero .title .accent {color:#29223f;background:none;}
 }
