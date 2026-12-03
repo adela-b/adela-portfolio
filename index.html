@@ -4,18 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- Try to prevent caching of the HTML page (browser may still ignore) -->
-    <meta
-      http-equiv="Cache-Control"
-      content="no-cache, no-store, must-revalidate"
-    />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
 
     <title>Adela Balliu | Portfolio</title>
     <meta
       name="description"
-      content="Adela Balliu - Junior Web Developer / Junior Software Engineer Portfolio"
+      content="Adela Balliu — Frontend Developer, UI/UX & Product Designer Portfolio"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,9 +17,12 @@
       rel="stylesheet"
     />
 
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="cinematic.css" />
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <header class="nav">
       <div class="container nav-inner">
         <a class="brand" href="#top">AB<span class="dot"></span></a>
@@ -70,19 +66,44 @@
 
     <main id="top">
       <section class="hero">
+        <div class="scene" aria-hidden="true">
+          <svg class="sky-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#211943"/><stop offset=".48" stop-color="#69457e"/><stop offset=".76" stop-color="#d18799"/><stop offset="1" stop-color="#e4b1ad"/></linearGradient><radialGradient id="moon"><stop stop-color="#fff0cd"/><stop offset=".7" stop-color="#e5bdde"/><stop offset="1" stop-color="#b6a1e3"/></radialGradient><radialGradient id="halo"><stop stop-color="#edbadc" stop-opacity=".5"/><stop offset="1" stop-color="#e7b2df" stop-opacity="0"/></radialGradient></defs>
+            <rect width="1440" height="900" fill="url(#sky)"/><circle class="star" cx="31" cy="17" r="2" opacity="0.28" fill="#fff" style="animation-delay:0s"/><circle class="" cx="168" cy="100" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:0.27s"/><circle class="" cx="305" cy="183" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:0.54s"/><circle class="" cx="442" cy="266" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:0.81s"/><circle class="" cx="579" cy="349" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:1.08s"/><circle class="star" cx="716" cy="432" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:1.35s"/><circle class="" cx="853" cy="45" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:1.62s"/><circle class="" cx="990" cy="128" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="" cx="1127" cy="211" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:2.16s"/><circle class="" cx="1264" cy="294" r="2" opacity="0.48000000000000004" fill="#fff" style="animation-delay:0s"/><circle class="star" cx="1401" cy="377" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:0.27s"/><circle class="" cx="98" cy="460" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:0.54s"/><circle class="" cx="235" cy="73" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:0.81s"/><circle class="" cx="372" cy="156" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:1.08s"/><circle class="" cx="509" cy="239" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:1.35s"/><circle class="star" cx="646" cy="322" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:1.62s"/><circle class="" cx="783" cy="405" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="" cx="920" cy="18" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:2.16s"/><circle class="" cx="1057" cy="101" r="2" opacity="0.68" fill="#fff" style="animation-delay:0s"/><circle class="" cx="1194" cy="184" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:0.27s"/><circle class="star" cx="1331" cy="267" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:0.54s"/><circle class="" cx="28" cy="350" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:0.81s"/><circle class="" cx="165" cy="433" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:1.08s"/><circle class="" cx="302" cy="46" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:1.35s"/><circle class="" cx="439" cy="129" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:1.62s"/><circle class="star" cx="576" cy="212" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="" cx="713" cy="295" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:2.16s"/><circle class="" cx="850" cy="378" r="2" opacity="0.8800000000000001" fill="#fff" style="animation-delay:0s"/><circle class="" cx="987" cy="461" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:0.27s"/><circle class="" cx="1124" cy="74" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:0.54s"/><circle class="star" cx="1261" cy="157" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:0.81s"/><circle class="" cx="1398" cy="240" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:1.08s"/><circle class="" cx="95" cy="323" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:1.35s"/><circle class="" cx="232" cy="406" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:1.62s"/><circle class="" cx="369" cy="19" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="star" cx="506" cy="102" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:2.16s"/><circle class="" cx="643" cy="185" r="2" opacity="0.38" fill="#fff" style="animation-delay:0s"/><circle class="" cx="780" cy="268" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:0.27s"/><circle class="" cx="917" cy="351" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:0.54s"/><circle class="" cx="1054" cy="434" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:0.81s"/><circle class="star" cx="1191" cy="47" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:1.08s"/><circle class="" cx="1328" cy="130" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:1.35s"/><circle class="" cx="25" cy="213" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:1.62s"/><circle class="" cx="162" cy="296" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="" cx="299" cy="379" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:2.16s"/><circle class="star" cx="436" cy="462" r="2" opacity="0.5800000000000001" fill="#fff" style="animation-delay:0s"/><circle class="" cx="573" cy="75" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:0.27s"/><circle class="" cx="710" cy="158" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:0.54s"/><circle class="" cx="847" cy="241" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:0.81s"/><circle class="" cx="984" cy="324" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:1.08s"/><circle class="star" cx="1121" cy="407" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:1.35s"/><circle class="" cx="1258" cy="20" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:1.62s"/><circle class="" cx="1395" cy="103" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="" cx="92" cy="186" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:2.16s"/><circle class="" cx="229" cy="269" r="2" opacity="0.78" fill="#fff" style="animation-delay:0s"/><circle class="star" cx="366" cy="352" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:0.27s"/><circle class="" cx="503" cy="435" r="0.9" opacity="0.28" fill="#fff" style="animation-delay:0.54s"/><circle class="" cx="640" cy="48" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:0.81s"/><circle class="" cx="777" cy="131" r="0.9" opacity="0.48000000000000004" fill="#fff" style="animation-delay:1.08s"/><circle class="" cx="914" cy="214" r="0.9" opacity="0.5800000000000001" fill="#fff" style="animation-delay:1.35s"/><circle class="star" cx="1051" cy="297" r="0.9" opacity="0.68" fill="#fff" style="animation-delay:1.62s"/><circle class="" cx="1188" cy="380" r="0.9" opacity="0.78" fill="#fff" style="animation-delay:1.8900000000000001s"/><circle class="" cx="1325" cy="463" r="0.9" opacity="0.8800000000000001" fill="#fff" style="animation-delay:2.16s"/><circle class="" cx="22" cy="76" r="2" opacity="0.28" fill="#fff" style="animation-delay:0s"/><circle class="" cx="159" cy="159" r="0.9" opacity="0.38" fill="#fff" style="animation-delay:0.27s"/>
+            <circle cx="1090" cy="190" r="185" fill="url(#halo)"/>
+            <g class="planet"><circle cx="1090" cy="190" r="88" fill="url(#moon)"/><path d="M1010 216Q1070 253 1169 157M1018 147Q1070 186 1170 208" fill="none" stroke="#8d75b0" stroke-width="12" opacity=".24"/><ellipse cx="1090" cy="190" rx="140" ry="28" transform="rotate(-24 1090 190)" fill="none" stroke="#f0d0eb" stroke-width="2" opacity=".65"/></g>
+            <path d="M-20 433Q120 390 250 423T520 412T780 428T1110 393T1450 412" fill="none" stroke="#f6c8ce" stroke-width="16" opacity=".12"/>
+          </svg>
+          <svg class="far-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M0 650 145 476 225 505 410 310 465 384 520 355 670 555 790 467 934 278 1020 418 1070 366 1250 564 1440 430V900H0Z" fill="#6a548a"/>
+            <path d="M145 476 225 505 410 310 349 527 275 624ZM410 310 465 384 520 355 496 520 349 527ZM790 467 934 278 879 509 840 625ZM934 278 1020 418 1070 366 1030 540 879 509ZM1250 564 1440 430 1390 661Z" fill="#a58bb7"/>
+            <path d="M350 378 410 310 465 384 445 380 421 360 397 392 380 373ZM881 345 934 278 1020 418 981 389 947 343 921 368Z" fill="#d6bbd8"/>
+          </svg>
+          <svg class="mid-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M0 564 120 516 260 620 350 562 490 700 630 628 745 690 945 567 1030 621 1190 490 1280 566 1440 505V900H0Z" fill="#423460"/>
+            <path d="M0 564 120 516 103 678 0 734ZM260 620 350 562 410 741 245 735ZM945 567 1030 621 1190 490 1130 695 980 747ZM1190 490 1280 566 1440 505 1380 711 1130 695Z" fill="#584371"/>
+            <path d="M0 765Q260 686 470 779T920 767T1440 720V900H0Z" fill="#372d54"/>
+            <path d="M460 900 638 790 790 765 1010 720 860 793 740 900Z" fill="#b78ba9" opacity=".65"/>
+            <g fill="#2e294e"><path d="M32 760v-28h24v28z"/><path d="M97 760v-57h29v57z"/><path d="M162 760v-86h34v86z"/><path d="M227 760v-115h39v115z"/><path d="M292 760v-42h24v42z"/><path d="M357 760v-71h29v71z"/><path d="M422 760v-100h34v100z"/><path d="M487 760v-129h39v129z"/><path d="M552 760v-56h24v56z"/><path d="M617 760v-85h29v85z"/><path d="M682 760v-114h34v114z"/><path d="M747 760v-41h39v41z"/><path d="M812 760v-70h24v70z"/><path d="M877 760v-99h29v99z"/><path d="M942 760v-128h34v128z"/><path d="M1007 760v-55h39v55z"/><path d="M1072 760v-84h24v84z"/><path d="M1137 760v-113h29v113z"/><path d="M1202 760v-40h34v40z"/><path d="M1267 760v-69h39v69z"/><path d="M1332 760v-98h24v98z"/><path d="M1397 760v-127h29v127z"/></g>
+            <g fill="#f5c3aa" opacity=".65"><rect x="42" y="735" width="4" height="6"/><rect x="107" y="723" width="4" height="6"/><rect x="172" y="711" width="4" height="6"/><rect x="237" y="735" width="4" height="6"/><rect x="302" y="723" width="4" height="6"/><rect x="367" y="711" width="4" height="6"/><rect x="432" y="735" width="4" height="6"/><rect x="497" y="723" width="4" height="6"/><rect x="562" y="711" width="4" height="6"/><rect x="627" y="735" width="4" height="6"/><rect x="692" y="723" width="4" height="6"/><rect x="757" y="711" width="4" height="6"/><rect x="822" y="735" width="4" height="6"/><rect x="887" y="723" width="4" height="6"/><rect x="952" y="711" width="4" height="6"/><rect x="1017" y="735" width="4" height="6"/><rect x="1082" y="723" width="4" height="6"/><rect x="1147" y="711" width="4" height="6"/><rect x="1212" y="735" width="4" height="6"/><rect x="1277" y="723" width="4" height="6"/><rect x="1342" y="711" width="4" height="6"/><rect x="1407" y="735" width="4" height="6"/><rect x="42" y="723" width="4" height="6"/><rect x="107" y="711" width="4" height="6"/><rect x="172" y="735" width="4" height="6"/><rect x="237" y="723" width="4" height="6"/><rect x="302" y="711" width="4" height="6"/><rect x="367" y="735" width="4" height="6"/><rect x="432" y="723" width="4" height="6"/><rect x="497" y="711" width="4" height="6"/><rect x="562" y="735" width="4" height="6"/><rect x="627" y="723" width="4" height="6"/><rect x="692" y="711" width="4" height="6"/><rect x="757" y="735" width="4" height="6"/><rect x="822" y="723" width="4" height="6"/><rect x="887" y="711" width="4" height="6"/></g>
+          </svg>
+          <svg class="near-layer" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+            <path d="M0 720 120 753 250 710 380 811 450 900H0ZM1440 681 1310 732 1235 702 1090 799 980 900H1440Z" fill="#201a39"/>
+            <path d="M0 720 120 753 58 826 0 807ZM250 710 380 811 213 835 120 753ZM1440 681 1310 732 1378 807 1440 771ZM1235 702 1090 799 1254 825 1310 732Z" fill="#33284c"/>
+            <path d="M0 842 142 812 280 865 410 900H0ZM1440 828 1320 804 1180 871 1020 900H1440Z" fill="#151329"/>
+          </svg><div class="scene-shade"></div>
+        </div>
         <div class="container hero-grid">
           <div class="hero-left">
             <p class="kicker">
-              Junior Web Developer • Junior Software Engineer
+              Frontend Developer • UI/UX & Product Designer
             </p>
             <h1 class="title">
-              Hi, I’m <span class="accent">Adela Balliu</span>. I build clean,
-              responsive web experiences.
+              <span class="accent">Adela Balliu</span>
             </h1>
+            <p class="hero-tagline">Design-minded. Developer at heart.</p>
             <p class="subtitle">
-              ICT graduate with foundational skills in HTML, CSS, JavaScript,
-              Java and MySQL. Motivated to grow through real projects and
-              teamwork.
+              ICT graduate blending frontend development with product design to build clear, responsive and user-friendly digital experiences.
             </p>
 
             <div class="cta">
@@ -91,7 +112,7 @@
                 class="btn ghost"
                 href="https://github.com/adela-b"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 >GitHub</a
               >
               <a class="btn ghost" href="mailto:adelaballiu1@gmail.com"
@@ -102,111 +123,61 @@
             <div class="meta">
               <span>📍 Tirana, Albania</span>
               <span>🗣️ English B2</span>
-              <span>🛠️ Open to Training</span>
+              <span>✦ Open to Opportunities</span>
             </div>
           </div>
 
-          <div class="hero-right">
-            <div class="card glow">
-              <div class="card-header">
-                <p class="card-title">Quick Summary</p>
-                <p class="card-badge">Available</p>
-              </div>
-              <ul class="list">
-                <li>Responsive UI (HTML/CSS)</li>
-                <li>JavaScript interactivity (DOM, forms, events)</li>
-                <li>Java fundamentals + basic OOP</li>
-                <li>MySQL basics</li>
-              </ul>
-              <div class="card-footer">
-                <a class="mini" href="#contact">Let’s work together →</a>
-              </div>
-            </div>
-          </div>
         </div>
+        <a class="scroll-cue" href="#about">Explore</a>
       </section>
 
       <section class="section" id="about">
         <div class="container">
           <div class="section-head">
-            <h2>About</h2>
-            <p>Short and professional — focused on value.</p>
+            <div><span class="chapter-label">01 / Behind the work</span><h2>About me</h2></div>
+            <p>Connecting thoughtful design with practical development.</p>
           </div>
-
-          <div class="two-col">
-            <div class="panel">
-              <p>
-                I’m an Information & Communication Technology graduate currently
-                working in a software company environment, collaborating with
-                technical teams and learning how real products are built and
-                delivered.
-              </p>
-              <p>
-                I enjoy turning designs into responsive interfaces and building
-                small applications that solve real problems. I’m eager to learn,
-                improve code quality, and contribute to team projects.
-              </p>
+          <div class="two-col about-layout">
+            <div class="panel about-intro">
+              <span class="chapter-label">My perspective</span>
+              <h3>From concept <em>to code.</em></h3>
+              <p>I’m an Information and Communication Technology graduate with hands-on experience in frontend development, UI/UX and product design. I enjoy turning ideas into clear, responsive and user-friendly web and mobile experiences.</p>
+              <p>My approach brings together research, wireframing, interactive prototyping and frontend implementation.</p>
+              <div class="about-education"><span class="education-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v5c3 3 9 3 12 0v-5m4-2v7"/></svg></span><div><strong>BSc in Information and Communication Technology</strong><span>Faculty of Natural Sciences · 2022 – 2025</span></div></div>
+              <div class="about-education"><span class="education-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l4 4v10H4V3h4Zm8 0v5h4M8 11h8m-8 3h6M9 17l-1 5 4-2 4 2-1-5"/></svg></span><div><strong>Java Programming Certificate</strong><span>Dominusoft Education · November 2025</span></div></div>
             </div>
-
-            <div class="panel">
-              <div class="facts">
-                <div class="fact">
-                  <p class="fact-k">Focus</p>
-                  <p class="fact-v">Frontend + Java basics</p>
-                </div>
-                <div class="fact">
-                  <p class="fact-k">Tools</p>
-                  <p class="fact-v">VS Code • GitHub • NetBeans • Figma</p>
-                </div>
-                <div class="fact">
-                  <p class="fact-k">Goal</p>
-                  <p class="fact-v">Grow through real projects & mentorship</p>
-                </div>
-              </div>
+            <div class="panel journey-panel">
+              <span class="chapter-label">Professional journey</span>
+              <h3>Experience</h3>
+              <ol class="journey-list">
+                <li class="journey-item"><span class="journey-dot" aria-hidden="true"></span><time>Sep – Nov 2026</time><h4>Product Designer</h4><p class="journey-company">Fastech sh.p.k.</p><p>Web and mobile interface concepts, interactive Figma prototypes, product research and user flows.</p></li>
+                <li class="journey-item"><span class="journey-dot" aria-hidden="true"></span><time>Apr – Jun 2026</time><h4>UI/UX Design Intern</h4><p class="journey-company">Sada Platts Group / Minksi</p><p>Wireframes, responsive UI concepts and reusable design-system components.</p></li>
+                <li class="journey-item"><span class="journey-dot" aria-hidden="true"></span><time>Sep 2025 – Mar 2026</time><h4>Sales & Marketing / Frontend Intern</h4><p class="journey-company">SNET – Software Development Company</p><p>Frontend tasks, Figma mockups, product documentation and collaboration with developers.</p></li>
+              </ol>
             </div>
           </div>
         </div>
       </section>
-
       <section class="section" id="skills">
         <div class="container">
           <div class="section-head">
-            <h2>Skills</h2>
-            <p>What I use to build and learn.</p>
+            <div><span class="chapter-label">02 / The toolkit</span><h2>Skills</h2></div>
+            <p>Design, development and the tools that connect them.</p>
           </div>
-
-          <div class="grid-3">
-            <div class="tile">
-              <h3>Frontend</h3>
-              <div class="chips">
-                <span>HTML5</span><span>CSS3</span><span>JavaScript</span
-                ><span>Responsive UI</span>
-              </div>
-            </div>
-
-            <div class="tile">
-              <h3>Backend</h3>
-              <div class="chips">
-                <span>Java</span><span>Basic OOP</span><span>MySQL</span>
-              </div>
-            </div>
-
-            <div class="tile">
-              <h3>Tools</h3>
-              <div class="chips">
-                <span>GitHub</span><span>VS Code</span><span>NetBeans</span
-                ><span>Figma</span>
-              </div>
-            </div>
+          <div class="grid-3 skill-grid">
+            <article class="tile skill-tile" style="--skill-accent:#c4a4ff"><div class="skill-orbit" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg></div><span class="skill-label">01 / Build</span><h3>Frontend development</h3><p>Responsive interfaces and interactive web experiences.</p><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Responsive UI</span></div></article>
+            <article class="tile skill-tile" style="--skill-accent:#f2b3d0"><div class="skill-orbit" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M10 9v12m3-8h5m-5 4h3"/></svg></div><span class="skill-label">02 / Design</span><h3>Product & UI/UX design</h3><p>From research and user flows to interactive prototypes.</p><div class="chips"><span>Figma</span><span>Wireframing</span><span>Prototyping</span><span>UX research</span><span>User flows</span><span>Design systems</span><span>Usability</span></div></article>
+            <article class="tile skill-tile" style="--skill-accent:#8bd9df"><div class="skill-orbit" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></svg></div><span class="skill-label">03 / Explore</span><h3>Development tools & foundations</h3><p>Tools and programming foundations for practical projects.</p><div class="chips"><span>GitHub</span><span>VS Code</span><span>Vite</span><span>Firebase</span><span>Firestore</span><span>React Native</span><span>Node.js</span><span>Java & OOP</span><span>MySQL</span><span>NetBeans</span></div></article>
           </div>
         </div>
       </section>
 
       <section class="section" id="projects">
         <div class="container">
+          <div class="section-head"><div><span class="chapter-label">03 / Selected work</span><h2>Projects</h2></div><p>A collection of digital experiences, experiments and practical applications.</p></div>
           <div class="projects">
             <!--- PRESTIGE AUTO ALBANIA --->
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#527a95"><small>Automotive / 01</small><span>PA</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>Prestige Auto Albania</h3>
                 <div class="tags">
@@ -228,14 +199,14 @@
                 <a
                   class="btn small ghost"
                   href="https://prestige-auto-albania.web.app/"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                 >
                   Visit Website
                 </a>
               </div>
-            </article>
+            </div></article>
             <!-- ASA EDUCATION -->
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#a16a67"><small>Education / 02</small><span>ASA</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>ASA Education – Art Academy Management Platform</h3>
                 <div class="tags">
@@ -271,10 +242,10 @@
                   Demo Repository
                 </a>
               </div>
-            </article>
+            </div></article>
 
             <!-- EVENTS -->
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#9e668f"><small>Events / 03</small><span>EV</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>Events Website</h3>
                 <div class="tags">
@@ -292,22 +263,22 @@
                 <a
                   class="btn small"
                   href="https://adela-b.github.io/Events/"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                 >
                   Live Demo
                 </a>
                 <a
                   class="btn small ghost"
                   href="https://github.com/adela-b/Events"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                 >
                   GitHub
                 </a>
               </div>
-            </article>
+            </div></article>
 
             <!-- BATTLE QUEST -->
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#5c65b0"><small>Java game / 04</small><span>BQ</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>Battle Quest (Java Game)</h3>
                 <div class="tags">
@@ -324,16 +295,16 @@
                 <a
                   class="btn small ghost"
                   href="https://github.com/adela-b/Game-java-project/releases/tag/v1.0"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                 >
                   GitHub Release
                 </a>
               </div>
-            </article>
+            </div></article>
 
             <!--Azzura electronic shop  -->
 
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#407f83"><small>eCommerce / 05</small><span>AZ</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>Azura – Modern eCommerce Website</h3>
                 <div class="tags">
@@ -350,24 +321,23 @@
               <div class="project-actions">
                 <a
                   class="btn small"
-                  href="
-                  https://adela-b.github.io/DevAlliance-al/"
-                  target="_blank"
+                  href="https://adela-b.github.io/DevAlliance-al/"
+                  target="_blank" rel="noopener noreferrer"
                 >
                   Live Demo
                 </a>
                 <a
                   class="btn small ghost"
                   href="https://github.com/adela-b/DevAlliance-al"
-                  target="_blank"
+                  target="_blank" rel="noopener noreferrer"
                 >
                   GitHub
                 </a>
               </div>
-            </article>
+            </div></article>
 
             <!-- RAKORDO SALARY CALCULATOR -->
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#6267a7"><small>Payroll tool / 06</small><span>R / 01</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>Rakordo – Salary Calculator</h3>
                 <div class="tags">
@@ -385,10 +355,10 @@
                 <a class="btn small" href="https://adela-b.github.io/calculator/" target="_blank" rel="noopener noreferrer">Live Demo</a>
                 <a class="btn small ghost" href="https://github.com/adela-b/calculator" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
-            </article>
+            </div></article>
 
             <!-- RAKORDO LANDING PAGE -->
-            <article class="project">
+            <article class="project"><div class="project-visual" aria-hidden="true" style="--project-glow:#805ba8"><small>Landing page / 07</small><span>R / 02</span></div><div class="project-copy">
               <div class="project-top">
                 <h3>Rakordo – Coming Soon Landing Page</h3>
                 <div class="tags">
@@ -407,47 +377,46 @@
                 <a class="btn small" href="https://adela-b.github.io/rakordo/" target="_blank" rel="noopener noreferrer">Live Demo</a>
                 <a class="btn small ghost" href="https://github.com/adela-b/rakordo" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
-            </article>
+            </div></article>
           </div>
         </div>
       </section>
 
       <section class="section" id="contact">
-        <div class="container">
+        <div class="closing-scene"><svg class="contact-landscape" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<defs>
+ <linearGradient id="closing-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#100f22"/><stop offset=".52" stop-color="#302447"/><stop offset="1" stop-color="#6e496c"/></linearGradient>
+ 
+ 
+ <linearGradient id="closing-water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ba86ad" stop-opacity=".72"/><stop offset="1" stop-color="#352849" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1440" height="800" fill="url(#closing-sky)"/>
+
+<g fill="#b7a2cb" opacity=".55"><circle cx="310" cy="110" r="1.8"/><circle cx="1050" cy="139" r="2"/><circle cx="1160" cy="233" r="1.4"/><circle cx="450" cy="254" r="1.5"/><circle cx="862" cy="75" r="1.3"/></g>
+<g class="closing-far"><path d="M0 545 170 370 262 445 395 310 575 514 703 459 850 518 1040 330 1157 424 1270 368 1440 510V800H0Z" fill="#4a3a64"/>
+<path d="M170 370 262 445 195 470 116 495ZM395 310 575 514 444 476 371 426 330 452ZM1040 330 1157 424 1064 475 973 478ZM1270 368 1440 510 1293 471Z" fill="#756084"/></g>
+<g class="closing-mid"><path d="M0 592 165 503 305 566 427 496 611 605 742 564 869 600 1070 490 1210 556 1440 486V800H0Z" fill="#29243e"/>
+<path d="M0 655Q325 587 660 644T1440 620V800H0Z" fill="#231e37"/></g>
+<g class="closing-reflection"><path d="M590 648 736 609 864 650 794 678 928 723 652 800H438L690 719 558 678Z" fill="url(#closing-water)" opacity=".65"/><path d="M665 681h106m-140 24h164m-190 30h200" stroke="#e0b8e9" stroke-width="2" stroke-linecap="round" opacity=".4" fill="none"/></g>
+<g class="closing-near"><path d="M0 652 136 678 288 650 396 722 480 800H0ZM1440 640 1300 677 1170 650 1060 722 950 800H1440Z" fill="#17162b"/>
+<path d="M0 744 151 704 324 774 418 800H0ZM1440 738 1300 705 1130 776 1030 800H1440Z" fill="#100f22"/></g>
+</svg><div class="closing-shade"></div></div>
+        <div class="container closing-content">
+          <div class="closing-moon-slot" aria-hidden="true"><svg class="closing-moon-art" viewBox="610 80 220 220" focusable="false"><defs><radialGradient id="closing-halo"><stop stop-color="#e6b6f2" stop-opacity=".38"/><stop offset="1" stop-color="#d7a9ee" stop-opacity="0"/></radialGradient><linearGradient id="closing-moon" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff1e1"/><stop offset=".55" stop-color="#e3c3ef"/><stop offset="1" stop-color="#a89cd8"/></linearGradient></defs><g class="closing-moon"><circle cx="720" cy="190" r="180" fill="url(#closing-halo)"/><circle cx="720" cy="190" r="76" fill="url(#closing-moon)"/><path d="m674 153 42-28 38 17 29 44-55-17-20 19-42-9Z" fill="#fff" opacity=".16"/><path d="m658 220 43-20 38 12 24-14 26 15-23 35-48 18-41-19Z" fill="#8d78bc" opacity=".23"/><circle cx="750" cy="176" r="12" fill="#927dae" opacity=".15"/><circle cx="700" cy="226" r="16" fill="#927dae" opacity=".15"/></g></svg></div>
           <div class="section-head">
-            <h2>Contact</h2>
-            <p>Simple, clear, and recruiter-friendly.</p>
+            <div><span class="chapter-label">04 / Next chapter</span><h2>Let’s create<br><em>something meaningful.</em></h2></div>
+            <p>Open to frontend development, UI/UX and product design opportunities.</p>
           </div>
-
-          <div class="contact-card">
-            <div>
-              <p class="contact-title">Let’s connect</p>
-              <p class="contact-desc">
-                If you’d like to discuss a training opportunity or a junior
-                role, feel free to reach out.
-              </p>
-            </div>
-
+          <div class="contact-card closing-card">
+            <p class="contact-desc">Have an idea, a project or an opportunity? I’d love to hear from you.</p>
             <div class="contact-actions">
-              <a class="btn" href="mailto:adelaballiu1@gmail.com"
-                >adelaballiu1@gmail.com</a
-              >
-              <a
-                class="btn ghost"
-                href="https://www.linkedin.com/in/adela-balliu-5643792b9/"
-                target="_blank"
-                rel="noreferrer"
-                >LinkedIn</a
-              >
-              <a
-                class="btn ghost"
-                href="https://github.com/adela-b"
-                target="_blank"
-                rel="noreferrer"
-                >GitHub</a
-              >
+              <a class="btn primary closing-email" href="mailto:adelaballiu1@gmail.com"><span aria-hidden="true">✉</span> Get in touch <span aria-hidden="true">↗</span></a>
+              <a class="btn ghost" href="https://www.linkedin.com/in/adela-balliu-5643792b9/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+              <a class="btn ghost" href="https://github.com/adela-b" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
             </div>
+            <a class="closing-address" href="mailto:adelaballiu1@gmail.com">adelaballiu1@gmail.com</a>
           </div>
+          <a class="closing-top" href="#top"><span aria-hidden="true">↑</span> Back to top</a>
         </div>
       </section>
     </main>
@@ -460,6 +429,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="cinematic.js"></script>
   </body>
 </html>
-<!-- test change -->
